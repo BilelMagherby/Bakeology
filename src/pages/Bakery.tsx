@@ -1,0 +1,83 @@
+import React from 'react';
+import { PageHero } from '../components/hero/PageHero';
+import { EditorialImage } from '../components/common/EditorialImage';
+import { SITE_IMAGES } from '../data/images';
+import { COPY } from '../data/translations';
+import { useLanguage } from '../context/LanguageContext';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+
+const BAKERY_IMAGES = [
+  SITE_IMAGES.prodSignatureLavenderCroissant,
+  SITE_IMAGES.prodCountrySourdough,
+  SITE_IMAGES.collectionBrunchTable,
+  SITE_IMAGES.prodEclairMacaron,
+  SITE_IMAGES.prodCafeAuLait,
+];
+
+export const Bakery: React.FC = () => {
+  const { lang } = useLanguage();
+  const t = COPY[lang].bakery;
+
+  useDocumentTitle(t.eyebrow, t.title);
+
+  return (
+    <div>
+      <PageHero
+        eyebrow={t.eyebrow}
+        title={t.title}
+        image={SITE_IMAGES.bakeryHero}
+      />
+
+      {/* Intro */}
+      <section className="py-16 lg:py-20">
+        <div className="container-editorial">
+          <div className="mx-auto max-w-5xl text-center">
+            <p className="font-serif text-2xl leading-relaxed text-espresso sm:text-3xl">
+              {t.intro}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* What We Bake */}
+      <section className="border-t border-caramel/15 bg-ivory-warm py-16 lg:py-24">
+        <div className="container-editorial">
+          <h2 className="font-serif text-4xl font-medium text-caramel sm:text-5xl">
+            {t.whatWeBake}
+          </h2>
+
+          <div className="mt-12 space-y-10">
+            {t.items.map((item, idx) => {
+              const reversed = idx % 2 === 1;
+              return (
+                <article
+                  key={item.title}
+                  className="grid grid-cols-1 items-center border border-caramel/18 bg-ivory lg:grid-cols-12"
+                >
+                  <div className={`lg:col-span-6 ${reversed ? 'lg:order-2' : ''}`}>
+                    <EditorialImage
+                      asset={BAKERY_IMAGES[idx]}
+                      aspectClassName="aspect-[16/10]"
+                    />
+                  </div>
+                  <div
+                    className={`p-7 sm:p-10 lg:col-span-6 lg:p-12 ${
+                      reversed ? 'lg:order-1' : ''
+                    }`}
+                  >
+                    <h3 className="font-serif text-3xl font-medium text-caramel sm:text-4xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-4 text-base leading-relaxed text-espresso-soft">
+                      {item.description}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};

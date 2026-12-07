@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    background-color: #f6efdf;
+    color: #1f3d35;
+    scroll-behavior: smooth;
+  }
+
+  html[dir='rtl'] {
+    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  }
+
+  html[dir='rtl'] h1,
+  html[dir='rtl'] h2,
+  html[dir='rtl'] h3,
+  html[dir='rtl'] h4,
+  html[dir='rtl'] .font-serif {
+    font-family: 'Amiri', 'Cormorant Garamond', Georgia, serif;
+    line-height: 1.28;
+  }
+
+  /* Keep Arabic cursive ligatures unbroken by disabling Latin tracking in RTL */
+  html[dir='rtl'] .eyebrow,
+  html[dir='rtl'] .eyebrow-light,
+  html[dir='rtl'] .btn-primary,
+  html[dir='rtl'] .btn-secondary,
+  html[dir='rtl'] .btn-light,
+  html[dir='rtl'] nav a,
+  html[dir='rtl'] button {
+    letter-spacing: 0 !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  ::selection {
+    background-color: #d8b46a;
+    color: #162c26;
+  }
+}
+
+@layer components {
+  .container-editorial {
+    @apply mx-auto w-full max-w-[1800px] px-4 sm:px-6 lg:px-8 xl:px-10;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.26em] text-caramel;
+  }
+
+  .eyebrow-light {
+    @apply text-[11px] font-semibold uppercase tracking-[0.26em] text-caramel-gold;
+  }
+
+  /* Croissant Gold primary button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 bg-caramel-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-espresso-deep transition-colors duration-300 hover:bg-caramel hover:text-ivory focus:outline-none focus:ring-2 focus:ring-caramel focus:ring-offset-2 focus:ring-offset-ivory disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Caramel Brown outlined secondary button */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2.5 border border-caramel/45 bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-caramel transition-colors duration-300 hover:border-espresso hover:bg-espresso hover:text-ivory focus:outline-none focus:ring-2 focus:ring-caramel focus:ring-offset-2 focus:ring-offset-ivory disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Light button for Espresso Brown dark sections */
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2.5 border border-caramel-gold/70 bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-ivory transition-colors duration-300 hover:border-caramel-gold hover:bg-caramel-gold hover:text-espresso-deep focus:outline-none focus:ring-2 focus:ring-caramel-gold;
+  }
+
+  /* Sage Green secondary accent button */
+  .btn-olive {
+    @apply inline-flex items-center justify-center gap-2.5 bg-olive px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-espresso-deep transition-colors duration-300 hover:bg-olive-deep hover:text-ivory focus:outline-none focus:ring-2 focus:ring-olive focus:ring-offset-2 focus:ring-offset-ivory;
+  }
+
+  .input-editorial {
+    @apply w-full border border-caramel/25 bg-ivory px-4 py-3 text-sm text-espresso placeholder:text-espresso-muted/65 transition-colors focus:border-caramel focus:bg-ivory focus:outline-none;
+  }
+
+  .divider-hairline {
+    @apply h-px w-full bg-caramel/20;
+  }
+}
+
+/* Warm Cream & Croissant Gold scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eadfcb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8b46a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b5783f;
+}
+
+@keyframes bakeology-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-bakeology-marquee {
+  display: flex;
+  width: max-content;
+  animation: bakeology-marquee 22s linear infinite;
+  will-change: transform;
+}
+
+.animate-bakeology-marquee:hover {
+  animation-play-state: paused;
+}
