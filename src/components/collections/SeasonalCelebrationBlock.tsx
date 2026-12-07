@@ -110,7 +110,7 @@ export const SeasonalCelebrationBlock: React.FC = () => {
   return (
     <section
       id="seasonal-celebration-bakes"
-      className="relative overflow-hidden border-y border-caramel/20 bg-ivory py-20 lg:py-28"
+      className="relative overflow-hidden border-y border-caramel/20 bg-ivory py-10 lg:py-14"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -131,13 +131,13 @@ export const SeasonalCelebrationBlock: React.FC = () => {
             <Sparkles className="h-3.5 w-3.5 text-caramel-gold" />
             <p className="eyebrow">{t.eyebrow}</p>
           </div>
-          <h2 className="mt-3 font-serif text-4xl font-medium text-caramel sm:text-5xl lg:text-6xl">
+          <h2 className="mt-3 font-serif text-3xl font-medium text-caramel sm:text-5xl lg:text-6xl">
             {t.title}
           </h2>
         </Reveal>
 
         {/* Season Selector Pills */}
-        <Reveal delay={90} className="mt-8 flex flex-wrap justify-center gap-2.5">
+        <Reveal delay={90} className="mt-6 flex flex-wrap justify-center gap-2 sm:mt-8 sm:gap-2.5">
           {SEASONAL_EDITIONS.map((edition, idx) => {
             const selected = idx === active;
             return (
@@ -145,7 +145,7 @@ export const SeasonalCelebrationBlock: React.FC = () => {
                 key={edition.id}
                 type="button"
                 onClick={() => setActive(idx)}
-                className={`inline-flex items-center gap-2.5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-300 ${
+                className={`inline-flex items-center gap-2 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-all duration-300 sm:gap-2.5 sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.16em] ${
                   selected
                     ? 'bg-espresso text-caramel-gold shadow-subtle'
                     : 'border border-caramel/25 bg-ivory-warm text-espresso/80 hover:border-caramel-gold hover:text-espresso'
@@ -160,8 +160,8 @@ export const SeasonalCelebrationBlock: React.FC = () => {
       </div>
 
       {/* Panoramic Centered Stage */}
-      <div className="relative mt-12">
-        <div className="relative mx-auto h-[230px] w-full max-w-[1800px] sm:h-[360px] md:h-[450px] lg:h-[540px]">
+      <div className="relative mt-8 sm:mt-10 lg:mt-12">
+        <div className="relative mx-auto h-[220px] w-full max-w-[1720px] sm:h-[340px] md:h-[420px] lg:h-[490px] xl:h-[580px] 2xl:h-[630px]">
           {SEASONAL_EDITIONS.map((edition, idx) => {
             const offset = getRelativeOffset(idx);
             const isCenter = offset === 0;
@@ -175,7 +175,7 @@ export const SeasonalCelebrationBlock: React.FC = () => {
             return (
               <div
                 key={edition.id}
-                className="absolute left-1/2 top-1/2 w-[90%] max-w-[1060px] sm:w-[76%] lg:w-[66%]"
+                className="absolute left-1/2 top-1/2 w-[90%] max-w-[1040px] sm:w-[78%] lg:w-[68%] xl:w-[64%]"
                 style={{
                   transform: `translate(-50%, -50%) translate3d(${translateX}%, 0, 0) scale(${scale})`,
                   opacity,
@@ -234,7 +234,7 @@ export const SeasonalCelebrationBlock: React.FC = () => {
                   {lang === 'ar' ? current.arPrice : current.price}
                 </span>
               </div>
-              <p className="mt-1.5 text-sm text-espresso-soft">
+              <p className="mt-1.5 text-base text-espresso-soft">
                 {lang === 'ar' ? current.arDescription : current.description}
               </p>
             </div>
@@ -285,7 +285,7 @@ export const SeasonalCelebrationBlock: React.FC = () => {
             <img
               src={SEASONAL_EDITIONS[lightboxIdx].src}
               alt={SEASONAL_EDITIONS[lightboxIdx].alt}
-              className="aspect-[16/9] w-full object-cover"
+              className="aspect-[16/9] max-h-[82dvh] w-full object-contain"
             />
           </div>
         </div>

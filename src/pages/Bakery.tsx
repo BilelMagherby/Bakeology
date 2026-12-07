@@ -29,10 +29,10 @@ export const Bakery: React.FC = () => {
       />
 
       {/* Intro */}
-      <section className="py-16 lg:py-20">
+      <section className="py-10 lg:py-14">
         <div className="container-editorial">
           <div className="mx-auto max-w-5xl text-center">
-            <p className="font-serif text-2xl leading-relaxed text-espresso sm:text-3xl">
+            <p className="font-serif text-xl leading-relaxed text-espresso sm:text-2xl lg:text-3xl">
               {t.intro}
             </p>
           </div>
@@ -40,13 +40,13 @@ export const Bakery: React.FC = () => {
       </section>
 
       {/* What We Bake */}
-      <section className="border-t border-caramel/15 bg-ivory-warm py-16 lg:py-24">
+      <section className="border-t border-caramel/15 bg-ivory-warm py-10 lg:py-14">
         <div className="container-editorial">
-          <h2 className="font-serif text-4xl font-medium text-caramel sm:text-5xl">
+          <h2 className="font-serif text-3xl font-medium text-caramel sm:text-4xl lg:text-5xl">
             {t.whatWeBake}
           </h2>
 
-          <div className="mt-12 space-y-10">
+          <div className="mt-8 space-y-6 sm:mt-10 sm:space-y-8 lg:mt-12 lg:space-y-10">
             {t.items.map((item, idx) => {
               const reversed = idx % 2 === 1;
               return (
@@ -61,14 +61,14 @@ export const Bakery: React.FC = () => {
                     />
                   </div>
                   <div
-                    className={`p-7 sm:p-10 lg:col-span-6 lg:p-12 ${
+                    className={`p-5 sm:p-8 lg:col-span-6 lg:p-10 xl:p-12 ${
                       reversed ? 'lg:order-1' : ''
                     }`}
                   >
-                    <h3 className="font-serif text-3xl font-medium text-caramel sm:text-4xl">
+                    <h3 className="font-serif text-2xl font-medium text-caramel sm:text-3xl lg:text-4xl">
                       {item.title}
                     </h3>
-                    <p className="mt-4 text-base leading-relaxed text-espresso-soft">
+                    <p className="mt-3 text-base leading-relaxed text-espresso-soft sm:mt-4 sm:text-lg">
                       {item.description}
                     </p>
                   </div>

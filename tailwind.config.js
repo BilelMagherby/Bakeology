@@ -34,8 +34,8 @@ export default {
         },
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"Prata"', 'Georgia', 'serif'],
+        sans: ['"Lato"', '"Cairo"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       letterSpacing: {
         editorial: '0.22em',

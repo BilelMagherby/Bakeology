@@ -26,7 +26,7 @@ export const CollectionsShowcase: React.FC = () => {
         <div className="lg:sticky lg:top-28">
           <Link
             to={`/collections#${current.id}`}
-            className="group relative block aspect-[4/3] w-full overflow-hidden bg-ivory-deep shadow-editorial lg:aspect-[5/4.4]"
+            className="group relative block aspect-[4/4.3] w-full overflow-hidden bg-ivory-deep shadow-editorial sm:aspect-[4/3] lg:aspect-[5/4.4]"
             aria-label={`Explore ${current.title}`}
           >
             {COLLECTIONS.map((collection, idx) => (
@@ -50,20 +50,20 @@ export const CollectionsShowcase: React.FC = () => {
             />
 
             {/* Counter */}
-            <div className="absolute right-5 top-5 bg-ivory/95 px-3.5 py-1.5 font-serif text-sm tracking-[0.2em] text-caramel backdrop-blur-sm">
+            <div className="absolute end-3.5 top-3.5 bg-ivory/95 px-3 py-1 font-serif text-xs tracking-[0.2em] text-caramel backdrop-blur-sm sm:end-5 sm:top-5 sm:px-3.5 sm:py-1.5 sm:text-sm">
               {pad(active + 1)} <span className="text-espresso-muted">/ {pad(COLLECTIONS.length)}</span>
             </div>
 
             {/* Caption card */}
-            <div className="absolute inset-x-4 bottom-4 border-t-2 border-caramel-gold bg-ivory/95 p-5 backdrop-blur-sm sm:inset-x-6 sm:bottom-6 sm:p-7">
+            <div className="absolute inset-x-3 bottom-3 border-t-2 border-caramel-gold bg-ivory/95 p-4 backdrop-blur-sm sm:inset-x-6 sm:bottom-6 sm:p-6 lg:p-7">
               <div key={current.id} className="animate-caption-in">
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="font-serif text-2xl font-medium text-caramel sm:text-3xl">
+                <div className="flex items-start justify-between gap-3 sm:gap-4">
+                  <h3 className="font-serif text-xl font-medium text-caramel sm:text-2xl lg:text-3xl">
                     {currentText.title}
                   </h3>
-                  <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-caramel-gold transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-caramel-gold transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:mt-1 sm:h-5 sm:w-5" />
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-espresso-soft">
+                <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-espresso-soft sm:mt-2 sm:line-clamp-none sm:text-base">
                   {currentText.description}
                 </p>
               </div>
@@ -97,17 +97,17 @@ export const CollectionsShowcase: React.FC = () => {
                 onFocus={() => setActive(idx)}
                 onClick={() => setActive(idx)}
                 aria-expanded={isActive}
-                className="group relative flex w-full items-baseline gap-5 py-5 text-left sm:py-6"
+                className="group relative flex w-full items-baseline gap-4 py-4 text-start sm:gap-5 sm:py-6"
               >
                 {/* Gold indicator bar */}
                 <span
-                  className={`absolute left-0 top-0 h-[2px] bg-caramel-gold transition-all duration-500 ease-out ${
+                  className={`absolute start-0 top-0 h-[2px] bg-caramel-gold transition-all duration-500 ease-out ${
                     isActive ? 'w-full' : 'w-0'
                   }`}
                   aria-hidden="true"
                 />
                 <span
-                  className={`w-8 shrink-0 font-serif text-lg tabular-nums transition-colors duration-300 ${
+                  className={`w-7 shrink-0 font-serif text-base tabular-nums transition-colors duration-300 sm:w-8 sm:text-lg ${
                     isActive ? 'text-caramel-gold' : 'text-espresso-muted/60'
                   }`}
                 >
@@ -115,9 +115,9 @@ export const CollectionsShowcase: React.FC = () => {
                 </span>
                 <span className="flex-1">
                   <span
-                    className={`block font-serif text-2xl font-medium leading-snug transition-all duration-300 sm:text-[1.75rem] ${
+                    className={`block font-serif text-xl font-medium leading-snug transition-all duration-300 sm:text-2xl lg:text-[1.75rem] ${
                       isActive
-                        ? 'translate-x-1 text-caramel'
+                        ? 'text-caramel'
                         : 'text-espresso/75 group-hover:text-espresso'
                     }`}
                   >
@@ -125,7 +125,7 @@ export const CollectionsShowcase: React.FC = () => {
                   </span>
                 </span>
                 <ArrowRight
-                  className={`h-4 w-4 shrink-0 self-center transition-all duration-300 ${
+                  className={`h-4 w-4 shrink-0 self-center transition-all duration-300 rtl:rotate-180 ${
                     isActive
                       ? 'translate-x-0 text-caramel opacity-100'
                       : '-translate-x-2 text-espresso-muted opacity-0'
@@ -140,13 +140,13 @@ export const CollectionsShowcase: React.FC = () => {
                 }`}
               >
                 <div className="overflow-hidden">
-                  <div className="pb-6 pl-[3.25rem] pr-6">
-                    <p className="text-sm leading-relaxed text-espresso-soft">
+                  <div className="pb-5 ps-11 pe-4 sm:pb-6 sm:ps-[3.25rem] sm:pe-6">
+                    <p className="text-base leading-relaxed text-espresso-soft">
                       {itemText.description}
                     </p>
                     <Link
                       to={`/collections#${collection.id}`}
-                      className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-olive-deep transition-colors hover:text-caramel"
+                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-olive-deep transition-colors hover:text-caramel"
                     >
                       {lang === 'ar' ? 'اكتشف' : 'Discover'}
                       <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />

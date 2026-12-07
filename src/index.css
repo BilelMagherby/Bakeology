@@ -4,14 +4,38 @@
 
 @layer base {
   html {
-    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    font-family: 'Lato', 'Cairo', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
     background-color: #f6efdf;
     color: #1f3d35;
     scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 17px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    html {
+      font-size: 19px;
+    }
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   html[dir='rtl'] {
-    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
   }
 
   html[dir='rtl'] h1,
@@ -19,8 +43,8 @@
   html[dir='rtl'] h3,
   html[dir='rtl'] h4,
   html[dir='rtl'] .font-serif {
-    font-family: 'Amiri', 'Cormorant Garamond', Georgia, serif;
-    line-height: 1.28;
+    font-family: 'Mirza', 'Prata', Georgia, serif;
+    line-height: 1.3;
   }
 
   /* Keep Arabic cursive ligatures unbroken by disabling Latin tracking in RTL */
@@ -39,7 +63,7 @@
   h3,
   h4,
   .font-editorial {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Prata', Georgia, serif;
   }
 
   ::selection {
@@ -50,39 +74,39 @@
 
 @layer components {
   .container-editorial {
-    @apply mx-auto w-full max-w-[1800px] px-4 sm:px-6 lg:px-8 xl:px-10;
+    @apply mx-auto w-full max-w-[1600px] px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:max-w-[1720px] 2xl:px-14;
   }
 
   .eyebrow {
-    @apply text-[11px] font-semibold uppercase tracking-[0.26em] text-caramel;
+    @apply text-xs font-semibold uppercase tracking-[0.22em] text-caramel sm:text-[0.8125rem] sm:tracking-[0.24em];
   }
 
   .eyebrow-light {
-    @apply text-[11px] font-semibold uppercase tracking-[0.26em] text-caramel-gold;
+    @apply text-xs font-semibold uppercase tracking-[0.22em] text-caramel-gold sm:text-[0.8125rem] sm:tracking-[0.24em];
   }
 
-  /* Croissant Gold primary button */
+  /* Deep Green primary button with warm Wood hover */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2.5 bg-caramel-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-espresso-deep transition-colors duration-300 hover:bg-caramel hover:text-ivory focus:outline-none focus:ring-2 focus:ring-caramel focus:ring-offset-2 focus:ring-offset-ivory disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 bg-espresso px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:bg-caramel hover:text-ivory focus:outline-none focus:ring-2 focus:ring-caramel-gold focus:ring-offset-2 focus:ring-offset-ivory disabled:cursor-not-allowed disabled:opacity-50 sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[0.8125rem] sm:tracking-[0.18em];
   }
 
-  /* Caramel Brown outlined secondary button */
+  /* Wood outlined secondary button with Brushed Brass hover */
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2.5 border border-caramel/45 bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-caramel transition-colors duration-300 hover:border-espresso hover:bg-espresso hover:text-ivory focus:outline-none focus:ring-2 focus:ring-caramel focus:ring-offset-2 focus:ring-offset-ivory disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 border border-caramel/45 bg-transparent px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-caramel transition-colors duration-300 hover:border-caramel-gold hover:bg-caramel-gold hover:text-espresso-deep focus:outline-none focus:ring-2 focus:ring-caramel focus:ring-offset-2 focus:ring-offset-ivory disabled:cursor-not-allowed disabled:opacity-50 sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[0.8125rem] sm:tracking-[0.18em];
   }
 
   /* Light button for Espresso Brown dark sections */
   .btn-light {
-    @apply inline-flex items-center justify-center gap-2.5 border border-caramel-gold/70 bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-ivory transition-colors duration-300 hover:border-caramel-gold hover:bg-caramel-gold hover:text-espresso-deep focus:outline-none focus:ring-2 focus:ring-caramel-gold;
+    @apply inline-flex items-center justify-center gap-2 border border-caramel-gold/70 bg-transparent px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:border-caramel-gold hover:bg-caramel-gold hover:text-espresso-deep focus:outline-none focus:ring-2 focus:ring-caramel-gold sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[0.8125rem] sm:tracking-[0.18em];
   }
 
   /* Sage Green secondary accent button */
   .btn-olive {
-    @apply inline-flex items-center justify-center gap-2.5 bg-olive px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-espresso-deep transition-colors duration-300 hover:bg-olive-deep hover:text-ivory focus:outline-none focus:ring-2 focus:ring-olive focus:ring-offset-2 focus:ring-offset-ivory;
+    @apply inline-flex items-center justify-center gap-2 bg-olive px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-espresso-deep transition-colors duration-300 hover:bg-olive-deep hover:text-ivory focus:outline-none focus:ring-2 focus:ring-olive focus:ring-offset-2 focus:ring-offset-ivory sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[0.8125rem] sm:tracking-[0.18em];
   }
 
   .input-editorial {
-    @apply w-full border border-caramel/25 bg-ivory px-4 py-3 text-sm text-espresso placeholder:text-espresso-muted/65 transition-colors focus:border-caramel focus:bg-ivory focus:outline-none;
+    @apply w-full border border-caramel/25 bg-ivory px-4 py-3 text-base text-espresso placeholder:text-espresso-muted/65 transition-colors focus:border-caramel focus:bg-ivory focus:outline-none;
   }
 
   .divider-hairline {

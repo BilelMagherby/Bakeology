@@ -203,7 +203,7 @@ export const AtelierBoutiqueBlock: React.FC = () => {
   return (
     <section
       id="atelier-boutique"
-      className="relative border-b border-caramel/15 bg-ivory py-16 lg:py-24"
+      className="relative border-b border-caramel/15 bg-ivory-warm py-10 lg:py-14"
     >
       <div className="container-editorial">
         {/* Top Editorial Header + Live Basket Trigger */}
@@ -213,10 +213,10 @@ export const AtelierBoutiqueBlock: React.FC = () => {
               <Sparkles className="h-3.5 w-3.5 text-caramel-gold" />
               <p className="eyebrow">{t.eyebrow}</p>
             </div>
-            <h2 className="mt-3 font-serif text-4xl font-medium text-caramel sm:text-5xl">
+            <h2 className="mt-3 font-serif text-3xl font-medium text-caramel sm:text-4xl lg:text-5xl">
               {t.title}
             </h2>
-            <p className="mt-3 max-w-xl text-base text-espresso-muted">
+            <p className="mt-2.5 max-w-xl text-sm text-espresso-muted sm:mt-3 sm:text-base">
               {t.subtitle}
             </p>
           </div>
@@ -224,7 +224,7 @@ export const AtelierBoutiqueBlock: React.FC = () => {
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="group inline-flex items-center gap-4 self-start border border-caramel/30 bg-ivory-warm px-5 py-3.5 text-start transition-all duration-300 hover:border-caramel-gold hover:bg-espresso hover:text-ivory lg:self-auto"
+            className="group inline-flex w-full items-center gap-3.5 self-start border border-caramel/30 bg-ivory px-4 py-3 text-start transition-all duration-300 hover:border-caramel-gold hover:bg-espresso hover:text-ivory sm:w-auto sm:gap-4 sm:px-5 sm:py-3.5 lg:self-auto"
           >
             <div className="relative flex h-10 w-10 items-center justify-center bg-caramel-gold text-espresso-deep">
               <ShoppingBag className="h-4 w-4" />
@@ -258,7 +258,7 @@ export const AtelierBoutiqueBlock: React.FC = () => {
                 className={`shrink-0 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 ${
                   isSelected
                     ? 'bg-espresso text-ivory shadow-subtle'
-                    : 'border border-caramel/20 bg-ivory-warm/70 text-espresso/80 hover:border-caramel-gold hover:text-espresso'
+                    : 'border border-caramel/20 bg-ivory text-espresso/80 hover:border-caramel-gold hover:text-espresso'
                 }`}
               >
                 {label}
@@ -270,7 +270,7 @@ export const AtelierBoutiqueBlock: React.FC = () => {
         {/* Asymmetric Signature Spotlight (All Creations view) */}
         {spotlightProduct && spotlightLoc && (
           <Reveal delay={80} className="mt-10">
-            <article className="grid grid-cols-1 overflow-hidden border border-caramel/20 bg-ivory-warm lg:grid-cols-12">
+            <article className="grid grid-cols-1 overflow-hidden border border-caramel/20 bg-ivory lg:grid-cols-12">
               {/* Spotlight Image */}
               <div className="group relative lg:col-span-7">
                 <button
@@ -285,18 +285,18 @@ export const AtelierBoutiqueBlock: React.FC = () => {
                   <EditorialImage
                     asset={spotlightProduct.image}
                     priority
-                    aspectClassName="aspect-[16/11] lg:aspect-auto lg:h-full lg:min-h-[460px]"
+                    aspectClassName="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[420px] xl:min-h-[480px]"
                     imgClassName="group-hover:scale-[1.03]"
                   />
                 </button>
-                <div className="pointer-events-none absolute left-5 top-5 flex items-center gap-2 bg-espresso/90 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-caramel-gold backdrop-blur-sm">
+                <div className="pointer-events-none absolute start-4 top-4 flex items-center gap-2 bg-espresso/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-caramel-gold backdrop-blur-sm sm:start-5 sm:top-5 sm:px-3.5">
                   <Sparkles className="h-3 w-3" />
                   {isAr ? BOUTIQUE_UI_AR.spotlight : 'Counter Spotlight'}
                 </div>
               </div>
 
               {/* Spotlight Details & Live Order Controls */}
-              <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-5 lg:p-12">
+              <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-5 lg:p-10 xl:p-12">
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="eyebrow">{spotlightLoc.momentLabel}</span>
@@ -341,7 +341,7 @@ export const AtelierBoutiqueBlock: React.FC = () => {
                             className={`border px-3.5 py-2 text-xs font-medium transition-colors ${
                               activeOpt
                                 ? 'border-espresso bg-espresso text-ivory'
-                                : 'border-caramel/25 bg-ivory text-espresso hover:border-caramel-gold'
+                                : 'border-caramel/25 bg-ivory-warm/60 text-espresso hover:border-caramel-gold'
                             }`}
                           >
                             {spotlightLoc.optionLabel(idx)}
@@ -405,7 +405,7 @@ export const AtelierBoutiqueBlock: React.FC = () => {
         )}
 
         {/* Curated Boutique Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:gap-7">
           {gridProducts.map((product, idx) => {
             const activeOptIdx = selectedOptionIdx[product.id] ?? 0;
             const livePrice = getPriceFor(product);
@@ -414,7 +414,7 @@ export const AtelierBoutiqueBlock: React.FC = () => {
 
             return (
               <Reveal key={product.id} delay={idx * 70} className="h-full">
-                <article className="group flex h-full flex-col border border-caramel/18 bg-ivory-warm transition-all duration-300 hover:border-caramel-gold hover:shadow-editorial">
+                <article className="group flex h-full flex-col border border-caramel/18 bg-ivory transition-all duration-300 hover:border-caramel-gold hover:shadow-editorial">
                   {/* Product Visual */}
                   <div className="relative overflow-hidden">
                     <button
@@ -435,7 +435,7 @@ export const AtelierBoutiqueBlock: React.FC = () => {
                     </button>
 
                     {loc.badge && (
-                      <span className="pointer-events-none absolute left-3.5 top-3.5 bg-espresso/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-caramel-gold backdrop-blur-sm">
+                      <span className="pointer-events-none absolute start-3.5 top-3.5 bg-espresso/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-caramel-gold backdrop-blur-sm">
                         {loc.badge}
                       </span>
                     )}
@@ -446,7 +446,7 @@ export const AtelierBoutiqueBlock: React.FC = () => {
                         setQuickViewProduct(product);
                         setQuickViewQty(1);
                       }}
-                      className="absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center bg-ivory/92 text-espresso opacity-90 backdrop-blur-sm transition-all duration-300 hover:bg-espresso hover:text-ivory lg:opacity-0 lg:group-hover:opacity-100"
+                      className="absolute end-3.5 top-3.5 flex h-9 w-9 items-center justify-center bg-ivory/92 text-espresso opacity-90 backdrop-blur-sm transition-all duration-300 hover:bg-espresso hover:text-ivory lg:opacity-0 lg:group-hover:opacity-100"
                       aria-label={`Quick view ${loc.name}`}
                       title={isAr ? BOUTIQUE_UI_AR.ingredients : 'Tasting Notes & Ingredients'}
                     >
@@ -455,8 +455,8 @@ export const AtelierBoutiqueBlock: React.FC = () => {
                   </div>
 
                   {/* Product Content */}
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em] text-espresso-muted">
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <div className="flex items-center justify-between gap-2 text-xs uppercase tracking-[0.14em] text-espresso-muted">
                       <span className="font-semibold text-olive-deep">{loc.momentLabel}</span>
                       <span>{loc.batchNote}</span>
                     </div>
@@ -472,12 +472,12 @@ export const AtelierBoutiqueBlock: React.FC = () => {
                       <h3 className="font-serif text-2xl font-medium leading-snug text-caramel transition-colors group-hover:text-espresso">
                         {loc.name}
                       </h3>
-                      <p className="mt-0.5 font-serif text-sm italic text-espresso-muted">
+                      <p className="mt-0.5 font-serif text-base italic text-espresso-muted">
                         {product.frenchName}
                       </p>
                     </button>
 
-                    <p className="mt-3 flex-1 text-xs leading-relaxed text-espresso-soft">
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-espresso-soft">
                       {loc.description}
                     </p>
 
@@ -495,10 +495,10 @@ export const AtelierBoutiqueBlock: React.FC = () => {
                                 [product.id]: optIdx,
                               }))
                             }
-                            className={`border px-2.5 py-1 text-[11px] transition-colors ${
+                            className={`border px-3 py-1.5 text-xs transition-colors ${
                               selected
                                 ? 'border-espresso bg-espresso text-ivory'
-                                : 'border-caramel/25 bg-ivory text-espresso/80 hover:border-caramel-gold'
+                                : 'border-caramel/25 bg-ivory-warm/60 text-espresso/80 hover:border-caramel-gold'
                             }`}
                           >
                             {loc.optionLabel(optIdx)}
@@ -513,7 +513,7 @@ export const AtelierBoutiqueBlock: React.FC = () => {
                         <span className="font-serif text-2xl font-medium text-espresso">
                           {formatSar(livePrice)}
                         </span>
-                        <span className="ms-1.5 text-[10px] uppercase tracking-[0.14em] text-espresso-muted">
+                        <span className="ms-1.5 text-xs uppercase tracking-[0.12em] text-espresso-muted">
                           {isAr ? BOUTIQUE_UI_AR.sampleTag : 'Sample'}
                         </span>
                       </div>
@@ -521,7 +521,7 @@ export const AtelierBoutiqueBlock: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => addToBasket(product, 1)}
-                        className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors ${
+                        className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
                           isAdded
                             ? 'bg-espresso text-caramel-gold'
                             : 'bg-caramel-gold text-espresso-deep hover:bg-caramel hover:text-ivory'
@@ -551,32 +551,32 @@ export const AtelierBoutiqueBlock: React.FC = () => {
       {/* ================= QUICK-VIEW TASTING MODAL ================= */}
       {quickViewProduct && quickViewLoc && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-espresso-deep/80 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-espresso-deep/80 p-2.5 backdrop-blur-md sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-label={quickViewLoc.name}
           onClick={() => setQuickViewProduct(null)}
         >
           <div
-            className="grid max-h-[92vh] w-full max-w-4xl grid-cols-1 overflow-y-auto border-2 border-caramel-gold bg-ivory text-espresso shadow-2xl md:grid-cols-12 md:overflow-hidden"
+            className="grid max-h-[94dvh] w-full max-w-4xl grid-cols-1 overflow-y-auto border-2 border-caramel-gold bg-ivory text-espresso shadow-2xl md:grid-cols-12 md:overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Image Column — fixed clean aspect & min-height */}
-            <div className="relative h-64 bg-espresso-deep sm:h-80 md:col-span-6 md:h-auto md:min-h-[480px]">
+            <div className="relative h-52 bg-espresso-deep sm:h-72 md:col-span-6 md:h-auto md:min-h-[440px]">
               <EditorialImage
                 asset={quickViewProduct.image}
                 priority
                 className="h-full w-full"
               />
               {quickViewLoc.badge && (
-                <span className="pointer-events-none absolute left-4 top-4 bg-espresso/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-caramel-gold">
+                <span className="pointer-events-none absolute start-4 top-4 bg-espresso/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-caramel-gold">
                   {quickViewLoc.badge}
                 </span>
               )}
             </div>
 
             {/* Details Column — high-contrast typography */}
-            <div className="flex flex-col justify-between bg-ivory p-6 sm:p-8 md:col-span-6 md:max-h-[92vh] md:overflow-y-auto">
+            <div className="flex flex-col justify-between bg-ivory p-5 sm:p-7 md:col-span-6 md:max-h-[94dvh] md:overflow-y-auto lg:p-8">
               <div>
                 <div className="flex items-start justify-between gap-4">
                   <div>
@@ -735,7 +735,7 @@ export const AtelierBoutiqueBlock: React.FC = () => {
           onClick={() => setDrawerOpen(false)}
         >
           <aside
-            className="flex h-full w-full max-w-md flex-col bg-ivory shadow-editorial"
+            className="flex h-[100dvh] w-full max-w-full flex-col bg-ivory shadow-editorial sm:max-w-md"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-caramel/20 bg-ivory-warm px-6 py-5">

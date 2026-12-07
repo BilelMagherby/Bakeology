@@ -39,22 +39,24 @@ export const PageHero: React.FC<PageHeroProps> = ({
     <section className="relative bg-ivory">
       {/* Clean photograph banner */}
       <div
-        className={`relative w-full ${
-          compact ? 'h-[34vh] min-h-[260px] sm:h-[40vh]' : 'h-[42vh] min-h-[300px] sm:h-[52vh]'
+        className={`relative w-full overflow-hidden ${
+          compact
+            ? 'h-[32vh] min-h-[220px] max-h-[420px] sm:h-[38vh]'
+            : 'h-[38vh] min-h-[250px] max-h-[560px] sm:h-[48vh] lg:h-[52vh]'
         }`}
       >
         <EditorialImage asset={image} priority className="h-full w-full" />
       </div>
 
       {/* Title panel overlapping the photo */}
-      <div className="container-editorial relative z-10 -mt-20 sm:-mt-28">
-        <div className="max-w-3xl border-t-2 border-caramel-gold bg-ivory px-7 py-8 shadow-editorial sm:px-12 sm:py-10">
+      <div className="container-editorial relative z-10 -mt-12 sm:-mt-20 lg:-mt-28">
+        <div className="max-w-3xl border-t-2 border-caramel-gold bg-ivory px-5 py-6 shadow-editorial sm:px-10 sm:py-9 lg:px-12 lg:py-10">
           <p className="eyebrow">{eyebrow}</p>
-          <h1 className="mt-3 font-serif text-4xl font-medium leading-[1.1] text-caramel sm:text-5xl">
+          <h1 className="mt-2.5 font-serif text-3xl font-medium leading-[1.1] text-caramel sm:mt-3 sm:text-4xl lg:text-5xl">
             {title}
           </h1>
           {subtitle && (
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-espresso-muted sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-espresso-muted sm:mt-4 sm:text-base">
               {subtitle}
             </p>
           )}

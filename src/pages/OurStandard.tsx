@@ -55,7 +55,7 @@ export const OurStandard: React.FC = () => {
           aria-hidden="true"
         />
 
-        <div className="container-editorial relative grid grid-cols-1 items-center gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:py-24">
+        <div className="container-editorial relative grid grid-cols-1 items-center gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20 xl:py-24">
           {/* Left Copy Column */}
           <div className="lg:col-span-6">
             <div
@@ -69,7 +69,7 @@ export const OurStandard: React.FC = () => {
               <span className="eyebrow-light">{t.eyebrow}</span>
             </div>
 
-            <h1 className="mt-5 font-serif text-[3.3rem] font-medium leading-[0.96] tracking-tight sm:text-6xl lg:text-[5rem]">
+            <h1 className="mt-4 font-serif text-4xl font-medium leading-[1.0] tracking-tight sm:mt-5 sm:text-5xl md:text-6xl lg:text-[4.5rem] xl:text-[5rem]">
               {t.heroLines.map((line, i) => (
                 <span key={line} className="block overflow-hidden pb-1.5">
                   <span
@@ -124,7 +124,7 @@ export const OurStandard: React.FC = () => {
           </div>
 
           {/* Right Layered Visual Composition */}
-          <div className="relative h-[380px] sm:h-[470px] lg:col-span-6 lg:h-[540px]">
+          <div className="relative h-[300px] sm:h-[420px] md:h-[480px] lg:col-span-6 lg:h-[520px] xl:h-[560px]">
             <div
               className="absolute right-0 top-0 h-[84%] w-[84%]"
               style={{
@@ -167,7 +167,7 @@ export const OurStandard: React.FC = () => {
       {/* ================= INTERACTIVE OUR BAKING PROMISE ================= */}
       <section
         id="baking-promise"
-        className="scroll-mt-24 py-20 lg:py-28"
+        className="scroll-mt-24 py-12 lg:py-16"
       >
         <div className="container-editorial">
           <Reveal className="flex flex-col justify-between gap-4 border-b border-caramel/20 pb-8 md:flex-row md:items-end">
@@ -210,18 +210,18 @@ export const OurStandard: React.FC = () => {
                     aria-hidden="true"
                   />
 
-                  <div className="absolute right-5 top-5 bg-ivory/95 px-3.5 py-1.5 font-serif text-sm tracking-[0.2em] text-caramel backdrop-blur-sm">
+                  <div className="absolute end-4 top-4 bg-ivory/95 px-3 py-1 font-serif text-xs tracking-[0.2em] text-caramel backdrop-blur-sm sm:end-5 sm:top-5 sm:px-3.5 sm:py-1.5 sm:text-sm">
                     {pad(activePillar + 1)}{' '}
                     <span className="text-espresso-muted">/ {pad(pillars.length)}</span>
                   </div>
 
                   {/* Caption Card */}
-                  <div className="absolute inset-x-4 bottom-4 border-t-2 border-caramel-gold bg-ivory/95 p-5 backdrop-blur-sm sm:inset-x-6 sm:bottom-6 sm:p-7">
+                  <div className="absolute inset-x-3 bottom-3 border-t-2 border-caramel-gold bg-ivory/95 p-4 backdrop-blur-sm sm:inset-x-6 sm:bottom-6 sm:p-6 lg:p-7">
                     <div key={currentPillar.title} className="animate-caption-in">
-                      <h3 className="font-serif text-2xl font-medium text-caramel sm:text-3xl">
+                      <h3 className="font-serif text-xl font-medium text-caramel sm:text-2xl lg:text-3xl">
                         {currentPillar.title}
                       </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-espresso-soft">
+                      <p className="mt-1.5 text-xs leading-relaxed text-espresso-soft sm:text-sm">
                         {currentPillar.description}
                       </p>
                     </div>
@@ -254,17 +254,17 @@ export const OurStandard: React.FC = () => {
                       onFocus={() => setActivePillar(idx)}
                       onClick={() => setActivePillar(idx)}
                       aria-expanded={isActive}
-                      className="group relative flex w-full items-start gap-6 py-7 text-left sm:py-8"
+                      className="group relative flex w-full items-start gap-4 py-6 text-start sm:gap-6 sm:py-8"
                     >
                       <span
-                        className={`absolute left-0 top-0 h-[2px] bg-caramel-gold transition-all duration-500 ease-out ${
+                        className={`absolute start-0 top-0 h-[2px] bg-caramel-gold transition-all duration-500 ease-out ${
                           isActive ? 'w-full' : 'w-0'
                         }`}
                         aria-hidden="true"
                       />
 
                       <span
-                        className="shrink-0 font-serif text-4xl font-semibold leading-none tabular-nums text-transparent transition-all duration-300 sm:text-5xl"
+                        className="shrink-0 font-serif text-3xl font-semibold leading-none tabular-nums text-transparent transition-all duration-300 sm:text-5xl"
                         style={{
                           WebkitTextStroke: isActive
                             ? '1.5px #C99B68'
@@ -277,16 +277,16 @@ export const OurStandard: React.FC = () => {
                       <div className="flex-1">
                         <div className="flex items-center justify-between gap-3">
                           <h3
-                            className={`font-serif text-3xl font-medium transition-all duration-300 sm:text-4xl ${
+                            className={`font-serif text-2xl font-medium transition-all duration-300 sm:text-3xl lg:text-4xl ${
                               isActive
-                                ? 'translate-x-1 text-caramel'
+                                ? 'text-caramel'
                                 : 'text-espresso/75 group-hover:text-espresso'
                             }`}
                           >
                             {pillar.title}
                           </h3>
                           <ArrowRight
-                            className={`h-4 w-4 shrink-0 transition-all duration-300 ${
+                            className={`h-4 w-4 shrink-0 transition-all duration-300 rtl:rotate-180 ${
                               isActive
                                 ? 'translate-x-0 text-caramel opacity-100'
                                 : '-translate-x-2 text-espresso-muted opacity-0'
@@ -314,13 +314,13 @@ export const OurStandard: React.FC = () => {
       {/* ================= LOOKING AHEAD — THE NEXT CHAPTER ================= */}
       <section
         id="next-chapter"
-        className="scroll-mt-24 overflow-hidden border-y border-caramel-gold/20 bg-espresso py-20 text-ivory lg:py-28"
+        className="scroll-mt-24 overflow-hidden border-y border-caramel-gold/20 bg-espresso py-12 text-ivory lg:py-16"
       >
         <div className="container-editorial">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="relative lg:col-span-6">
               <span
-                className="pointer-events-none absolute -top-20 left-0 select-none font-serif text-[7.5rem] font-semibold leading-none text-transparent sm:-top-24 sm:text-[10rem]"
+                className="pointer-events-none absolute -top-10 start-0 select-none font-serif text-[5rem] font-semibold leading-none text-transparent sm:-top-16 sm:text-[8rem] lg:-top-20 lg:text-[9.5rem]"
                 style={{ WebkitTextStroke: '1px rgba(201,155,104,0.28)' }}
                 aria-hidden="true"
               >
@@ -361,11 +361,11 @@ export const OurStandard: React.FC = () => {
       {/* ================= LET'S BAKE SOMETHING MEMORABLE ================= */}
       <section
         id="memorable"
-        className="scroll-mt-24 bg-ivory-warm py-20 lg:py-28"
+        className="scroll-mt-24 bg-ivory-warm py-12 lg:py-16"
       >
         <div className="container-editorial">
           <Reveal>
-            <div className="relative mx-auto max-w-4xl border border-caramel/25 bg-ivory px-8 py-14 text-center shadow-editorial sm:px-16 sm:py-20">
+            <div className="relative mx-auto max-w-4xl border border-caramel/25 bg-ivory px-5 py-10 text-center shadow-editorial sm:px-12 sm:py-16 lg:px-16 lg:py-20">
               {/* Architectural Corner Accents */}
               <span className="pointer-events-none absolute left-3 top-3 h-6 w-6 border-l-2 border-t-2 border-caramel-gold" />
               <span className="pointer-events-none absolute right-3 top-3 h-6 w-6 border-r-2 border-t-2 border-caramel-gold" />
@@ -373,22 +373,22 @@ export const OurStandard: React.FC = () => {
               <span className="pointer-events-none absolute bottom-3 right-3 h-6 w-6 border-b-2 border-r-2 border-caramel-gold" />
 
               <Wheat
-                className="mx-auto h-8 w-8 text-caramel-gold"
+                className="mx-auto h-7 w-7 text-caramel-gold sm:h-8 sm:w-8"
                 strokeWidth={1.35}
                 aria-hidden="true"
               />
 
-              <h2 className="mt-5 font-serif text-4xl font-medium leading-[1.08] text-caramel sm:text-5xl lg:text-6xl">
+              <h2 className="mt-4 font-serif text-3xl font-medium leading-[1.08] text-caramel sm:mt-5 sm:text-5xl lg:text-6xl">
                 {t.memorableTitle}
               </h2>
 
-              <div className="mx-auto my-6 h-px w-16 bg-caramel-gold" />
+              <div className="mx-auto my-5 h-px w-16 bg-caramel-gold sm:my-6" />
 
-              <p className="mx-auto max-w-xl text-base leading-[1.85] text-espresso-soft sm:text-lg">
+              <p className="mx-auto max-w-xl text-sm leading-[1.85] text-espresso-soft sm:text-base lg:text-lg">
                 {t.memorableText}
               </p>
 
-              <div className="mt-9 flex flex-wrap justify-center gap-4">
+              <div className="mt-7 flex flex-wrap justify-center gap-3 sm:mt-9 sm:gap-4">
                 <Link to="/collections" className="btn-primary">
                   {COPY[lang].nav.collections}
                   <ArrowRight className="h-4 w-4 rtl:rotate-180" />

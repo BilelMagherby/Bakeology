@@ -21,7 +21,7 @@ export const OurStory: React.FC = () => {
       />
 
       {/* Our Story */}
-      <section className="py-16 lg:py-24">
+      <section className="py-10 lg:py-14">
         <div className="container-editorial">
           <div className="mx-auto max-w-5xl space-y-6 text-base leading-[1.9] text-espresso-soft sm:text-lg">
             <p>{t.p1}</p>
@@ -32,7 +32,7 @@ export const OurStory: React.FC = () => {
       </section>
 
       {/* Visual Interlude */}
-      <section className="border-y border-caramel/15 bg-ivory-warm py-14 lg:py-20">
+      <section className="border-y border-caramel/15 bg-ivory-warm py-10 lg:py-14">
         <div className="container-editorial">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
             <div className="md:col-span-7">
@@ -52,25 +52,25 @@ export const OurStory: React.FC = () => {
       </section>
 
       {/* Our Vision & Our Mission */}
-      <section className="py-16 lg:py-24">
+      <section className="py-10 lg:py-14">
         <div className="container-editorial">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            <article className="border border-caramel/20 bg-ivory-warm p-8 sm:p-12">
-              <h2 className="font-serif text-3xl font-medium text-caramel sm:text-4xl">
+          <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2">
+            <article className="border border-caramel/20 bg-ivory-warm p-6 sm:p-10 lg:p-12">
+              <h2 className="font-serif text-2xl font-medium text-caramel sm:text-3xl lg:text-4xl">
                 {t.visionTitle}
               </h2>
-              <div className="my-6 h-px w-12 bg-caramel-gold" />
-              <p className="text-base leading-[1.85] text-espresso-soft">
+              <div className="my-5 h-px w-12 bg-caramel-gold sm:my-6" />
+              <p className="text-base leading-[1.85] text-espresso-soft sm:text-lg">
                 {t.visionText}
               </p>
             </article>
 
-            <article className="border-t-2 border-olive bg-espresso p-8 text-ivory sm:p-12">
-              <h2 className="font-serif text-3xl font-medium text-ivory sm:text-4xl">
+            <article className="border-t-2 border-olive bg-espresso p-6 text-ivory sm:p-10 lg:p-12">
+              <h2 className="font-serif text-2xl font-medium text-ivory sm:text-3xl lg:text-4xl">
                 {t.missionTitle}
               </h2>
-              <div className="my-6 h-px w-12 bg-olive" />
-              <p className="text-base leading-[1.85] text-ivory/85">
+              <div className="my-5 h-px w-12 bg-olive sm:my-6" />
+              <p className="text-base leading-[1.85] text-ivory/85 sm:text-lg">
                 {t.missionText}
               </p>
             </article>

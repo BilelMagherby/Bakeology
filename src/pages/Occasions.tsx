@@ -53,7 +53,7 @@ export const Occasions: React.FC = () => {
           aria-hidden="true"
         />
 
-        <div className="container-editorial relative grid grid-cols-1 items-center gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:py-24">
+        <div className="container-editorial relative grid grid-cols-1 items-center gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20 xl:py-24">
           {/* Left Headline Column */}
           <div className="lg:col-span-6">
             <div
@@ -67,7 +67,7 @@ export const Occasions: React.FC = () => {
               <span className="eyebrow-light">{t.eyebrow}</span>
             </div>
 
-            <h1 className="mt-5 font-serif text-[3.1rem] font-medium leading-[0.98] tracking-tight sm:text-6xl lg:text-[4.6rem]">
+            <h1 className="mt-4 font-serif text-4xl font-medium leading-[1.02] tracking-tight sm:mt-5 sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem]">
               {t.heroLines.map((line, i) => (
                 <span key={line} className="block overflow-hidden pb-1.5">
                   <span
@@ -122,7 +122,7 @@ export const Occasions: React.FC = () => {
           </div>
 
           {/* Right Layered Visual Composition */}
-          <div className="relative h-[380px] sm:h-[470px] lg:col-span-6 lg:h-[540px]">
+          <div className="relative h-[300px] sm:h-[420px] md:h-[480px] lg:col-span-6 lg:h-[520px] xl:h-[560px]">
             {/* Primary Framed Photograph */}
             <div
               className="absolute right-0 top-0 h-[84%] w-[84%]"
@@ -165,12 +165,12 @@ export const Occasions: React.FC = () => {
       </section>
 
       {/* ================= CHAPTER 01 · CATERING ================= */}
-      <section id="catering" className="scroll-mt-24 overflow-hidden py-20 lg:py-28">
+      <section id="catering" className="scroll-mt-24 overflow-hidden py-12 lg:py-16">
         <div className="container-editorial">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-20">
             <div className="relative lg:col-span-6">
               <span
-                className="pointer-events-none absolute -top-20 left-0 select-none font-serif text-[8rem] font-semibold leading-none text-transparent sm:-top-24 sm:text-[11rem]"
+                className="pointer-events-none absolute -top-10 start-0 select-none font-serif text-[5.5rem] font-semibold leading-none text-transparent sm:-top-16 sm:text-[8.5rem] lg:-top-20 lg:text-[10.5rem]"
                 style={{ WebkitTextStroke: '1.5px rgba(201,155,104,0.4)' }}
                 aria-hidden="true"
               >
@@ -214,7 +214,7 @@ export const Occasions: React.FC = () => {
       {/* ================= CHAPTER 02 · GIFTING ================= */}
       <section
         id="gifting"
-        className="scroll-mt-24 overflow-hidden border-y border-caramel/18 bg-ivory-warm py-20 lg:py-28"
+        className="scroll-mt-24 overflow-hidden border-y border-caramel/18 bg-ivory-warm py-12 lg:py-16"
       >
         <div className="container-editorial">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-20">
@@ -236,7 +236,7 @@ export const Occasions: React.FC = () => {
 
             <div className="relative order-1 lg:order-2 lg:col-span-6">
               <span
-                className="pointer-events-none absolute -top-20 left-0 select-none font-serif text-[8rem] font-semibold leading-none text-transparent sm:-top-24 sm:text-[11rem]"
+                className="pointer-events-none absolute -top-10 start-0 select-none font-serif text-[5.5rem] font-semibold leading-none text-transparent sm:-top-16 sm:text-[8.5rem] lg:-top-20 lg:text-[10.5rem]"
                 style={{ WebkitTextStroke: '1.5px rgba(201,155,104,0.45)' }}
                 aria-hidden="true"
               >
@@ -264,7 +264,7 @@ export const Occasions: React.FC = () => {
       {/* ================= INTERACTIVE SIGNATURE CONCEPTS STAGE ================= */}
       <section
         id="signature-concepts"
-        className="scroll-mt-24 bg-espresso py-20 text-ivory lg:py-28"
+        className="scroll-mt-24 bg-espresso py-12 text-ivory lg:py-16"
       >
         <div className="container-editorial">
           <Reveal className="flex flex-col justify-between gap-6 border-b border-ivory/15 pb-8 md:flex-row md:items-end">
@@ -329,7 +329,7 @@ export const Occasions: React.FC = () => {
                   </div>
                 ))}
 
-                <div className="absolute left-5 top-5 bg-espresso/90 px-3.5 py-1.5 font-serif text-sm tracking-[0.2em] text-caramel-gold backdrop-blur-sm">
+                <div className="absolute start-4 top-4 bg-espresso/90 px-3 py-1 font-serif text-xs tracking-[0.2em] text-caramel-gold backdrop-blur-sm sm:start-5 sm:top-5 sm:px-3.5 sm:py-1.5 sm:text-sm">
                   {pad(activeConcept + 1)} / {pad(concepts.length)}
                 </div>
               </div>
@@ -362,7 +362,7 @@ export const Occasions: React.FC = () => {
                   type="button"
                   onClick={() => setActiveConcept(idx)}
                   onMouseEnter={() => setActiveConcept(idx)}
-                  className={`group relative flex flex-col border p-6 text-left transition-all duration-300 ${
+                  className={`group relative flex flex-col border p-5 text-start transition-all duration-300 sm:p-6 ${
                     selected
                       ? 'border-caramel-gold bg-espresso-deep shadow-editorial'
                       : 'border-ivory/15 bg-espresso-deep/40 hover:border-caramel-gold/50 hover:bg-espresso-deep/70'
@@ -382,7 +382,7 @@ export const Occasions: React.FC = () => {
                       {pad(idx + 1)}
                     </span>
                     <ArrowRight
-                      className={`h-4 w-4 transition-all duration-300 ${
+                      className={`h-4 w-4 transition-all duration-300 rtl:rotate-180 ${
                         selected
                           ? 'translate-x-0 text-caramel-gold opacity-100'
                           : '-translate-x-1 text-ivory/40 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'

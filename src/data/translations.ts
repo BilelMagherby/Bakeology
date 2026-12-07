@@ -370,13 +370,13 @@ export const COPY: Record<
     },
     hero: {
       eyebrow: 'مخبز حرفي · برانش · فيينوازري',
-      edition: 'بيكولوجي · الملف التعريفي للعلامة · النسخة العربية',
+      edition: 'الملف التعريفي للعلامة · النسخة العربية',
       ctaStory: 'حكايتنا',
       ctaCollections: 'تشكيلاتنا',
     },
     footer: {
       tagline: 'مخبز حرفي · برانش · فيينوازري',
-      editionNote: '© ٢٠٢٦ BAKEOLOGY · بيكولوجي · النسخة العربية',
+      editionNote: '© ٢٠٢٦ بيكولوجي · النسخة العربية',
     },
     home: {
       whoWeAre: 'مين نحن',

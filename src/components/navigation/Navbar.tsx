@@ -7,7 +7,6 @@ import { COPY } from '../../data/translations';
 
 export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const { lang, setLang } = useLanguage();
   const t = COPY[lang].nav;
@@ -20,13 +19,6 @@ export const Navbar: React.FC = () => {
     { label: t.occasions, to: '/occasions' },
     { label: t.standard, to: '/our-standard' },
   ];
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -44,33 +36,29 @@ export const Navbar: React.FC = () => {
   }, [mobileOpen]);
 
   return (
-    <header
-      className={`sticky top-0 z-40 border-b border-caramel/20 bg-ivory-warm text-espresso transition-shadow duration-300 ${
-        scrolled ? 'shadow-editorial' : ''
-      }`}
-    >
-      <div className="container-editorial flex h-20 items-center justify-between gap-4">
+    <header className="relative z-40 border-b border-caramel/20 bg-ivory-warm/85 text-espresso backdrop-blur-md">
+      <div className="container-editorial flex h-16 items-center justify-between gap-3 sm:h-20 sm:gap-4">
         {/* Brand Logo */}
         <Link
           to="/"
           className="group flex shrink-0 items-center focus:outline-none"
           aria-label="BAKEOLOGY Home"
         >
-          <BrandLogo layout="horizontal" className="h-10 w-auto sm:h-11" />
+          <BrandLogo layout="horizontal" className="h-9 w-auto sm:h-10 lg:h-11" />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-6 xl:gap-8 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-7 2xl:gap-9" aria-label="Main navigation">
           {NAV_LINKS.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               end={link.to === '/'}
               className={({ isActive }) =>
-                `relative py-1 font-semibold transition-colors ${
+                `relative whitespace-nowrap py-1 font-semibold transition-colors ${
                   lang === 'ar'
-                    ? 'text-base xl:text-[17px]'
-                    : 'text-[11px] uppercase tracking-[0.19em]'
+                    ? 'text-base xl:text-[1.0625rem]'
+                    : 'text-xs uppercase tracking-[0.15em] xl:text-[0.8125rem] xl:tracking-[0.17em]'
                 } ${
                   isActive
                     ? 'text-caramel'
@@ -145,7 +133,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="fixed inset-x-0 top-20 bottom-0 z-40 overflow-y-auto border-t border-caramel/20 bg-ivory-warm px-6 py-8 lg:hidden">
+        <div className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-caramel/20 bg-ivory-warm/95 px-5 py-6 backdrop-blur-md sm:top-20 sm:px-8 sm:py-8 lg:hidden">
           <nav className="flex flex-col divide-y divide-caramel/15" aria-label="Mobile navigation">
             {NAV_LINKS.map((item) => (
               <NavLink
@@ -154,7 +142,7 @@ export const Navbar: React.FC = () => {
                 end={item.to === '/'}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `py-4 font-serif text-2xl transition-colors ${
+                  `py-3.5 font-serif text-xl transition-colors sm:py-4 sm:text-2xl ${
                     isActive
                       ? 'font-semibold text-caramel'
                       : 'text-espresso/85 hover:text-caramel'
