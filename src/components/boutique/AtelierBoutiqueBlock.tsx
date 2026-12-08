@@ -209,10 +209,7 @@ export const AtelierBoutiqueBlock: React.FC = () => {
         {/* Top Editorial Header + Live Basket Trigger */}
         <Reveal className="flex flex-col justify-between gap-6 border-b border-caramel/20 pb-8 lg:flex-row lg:items-end">
           <div>
-            <div className="flex items-center gap-2.5">
-              <Sparkles className="h-3.5 w-3.5 text-caramel-gold" />
-              <p className="eyebrow">{t.eyebrow}</p>
-            </div>
+            <p className="eyebrow">{t.eyebrow}</p>
             <h2 className="mt-3 font-serif text-3xl font-medium text-caramel sm:text-4xl lg:text-5xl">
               {t.title}
             </h2>

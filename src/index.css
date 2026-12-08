@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Mehrajan Bold';
+  src:
+    url('/fonts/Mehrajan-Bold.woff2') format('woff2'),
+    url('/fonts/Mehrajan-Bold.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   html {
     font-family: 'Lato', 'Cairo', system-ui, -apple-system, sans-serif;
@@ -43,8 +53,8 @@
   html[dir='rtl'] h3,
   html[dir='rtl'] h4,
   html[dir='rtl'] .font-serif {
-    font-family: 'Mirza', 'Prata', Georgia, serif;
-    line-height: 1.3;
+    font-family: 'Mehrajan Bold', 'Cairo', Georgia, serif;
+    line-height: 1.35;
   }
 
   /* Keep Arabic cursive ligatures unbroken by disabling Latin tracking in RTL */
@@ -78,11 +88,11 @@
   }
 
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.22em] text-caramel sm:text-[0.8125rem] sm:tracking-[0.24em];
+    @apply text-sm font-semibold uppercase tracking-[0.2em] text-caramel sm:text-base sm:tracking-[0.22em];
   }
 
   .eyebrow-light {
-    @apply text-xs font-semibold uppercase tracking-[0.22em] text-caramel-gold sm:text-[0.8125rem] sm:tracking-[0.24em];
+    @apply text-sm font-semibold uppercase tracking-[0.2em] text-caramel-gold sm:text-base sm:tracking-[0.22em];
   }
 
   /* Deep Green primary button with warm Wood hover */

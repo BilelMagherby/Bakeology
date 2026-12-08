@@ -42,7 +42,7 @@ export const HomeHero: React.FC = () => {
               transform: mounted ? 'translate3d(0, 0, 0)' : 'translate3d(0, 24px, 0)',
             }}
           >
-            <p className="eyebrow text-xs sm:text-sm">{t.eyebrow}</p>
+            <p className="eyebrow">{t.eyebrow}</p>
             <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-[0.06em] text-espresso sm:text-4xl lg:text-[3rem]">
               {lang === 'ar' ? 'بيكولوجي' : 'BAKEOLOGY'}
             </h1>

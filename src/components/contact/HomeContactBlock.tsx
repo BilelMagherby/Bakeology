@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '../common/Reveal';
 import { useLanguage } from '../../context/LanguageContext';
 import { SOCIAL_CHANNELS } from './socialChannels';
@@ -32,10 +32,7 @@ export const HomeContactBlock: React.FC = () => {
       <div className="container-editorial">
         <Reveal className="border-b border-caramel/20 pb-8">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-caramel-gold" />
-              <p className="eyebrow">{t.eyebrow}</p>
-            </div>
+            <p className="eyebrow">{t.eyebrow}</p>
 
             <h2 className="mt-3 font-serif text-3xl font-medium text-espresso sm:text-4xl lg:text-5xl">
               {t.title}

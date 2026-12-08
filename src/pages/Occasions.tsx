@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, Gift, Sparkles, UtensilsCrossed } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react';
 import { EditorialImage } from '../components/common/EditorialImage';
 import { Reveal } from '../components/common/Reveal';
 import { SITE_IMAGES } from '../data/images';
@@ -57,13 +57,12 @@ export const Occasions: React.FC = () => {
           {/* Left Headline Column */}
           <div className="lg:col-span-6">
             <div
-              className="inline-flex items-center gap-2.5 transition-all duration-700"
+              className="transition-all duration-700"
               style={{
                 opacity: mounted ? 1 : 0,
                 transform: mounted ? 'none' : 'translateY(10px)',
               }}
             >
-              <Sparkles className="h-3.5 w-3.5 text-caramel-gold" />
               <span className="eyebrow-light">{t.eyebrow}</span>
             </div>
 
@@ -178,10 +177,7 @@ export const Occasions: React.FC = () => {
               </span>
 
               <Reveal className="relative">
-                <div className="inline-flex items-center gap-2.5 text-caramel-gold">
-                  <UtensilsCrossed className="h-4 w-4" />
-                  <span className="eyebrow">{t.cateringEyebrow}</span>
-                </div>
+                <span className="eyebrow">{t.cateringEyebrow}</span>
                 <h2 className="mt-4 font-serif text-4xl font-medium leading-[1.08] text-caramel sm:text-5xl">
                   {t.cateringTitle}
                 </h2>
@@ -244,10 +240,7 @@ export const Occasions: React.FC = () => {
               </span>
 
               <Reveal className="relative">
-                <div className="inline-flex items-center gap-2.5 text-caramel-gold">
-                  <Gift className="h-4 w-4" />
-                  <span className="eyebrow">{t.giftingEyebrow}</span>
-                </div>
+                <span className="eyebrow">{t.giftingEyebrow}</span>
                 <h2 className="mt-4 font-serif text-4xl font-medium leading-[1.08] text-caramel sm:text-5xl">
                   {t.giftingTitle}
                 </h2>

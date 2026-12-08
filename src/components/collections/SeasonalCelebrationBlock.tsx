@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Expand, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Expand, X } from 'lucide-react';
 import { Reveal } from '../common/Reveal';
 import { useLanguage } from '../../context/LanguageContext';
 import { COPY } from '../../data/translations';
@@ -127,10 +127,7 @@ export const SeasonalCelebrationBlock: React.FC = () => {
       {/* Centered Editorial Heading */}
       <div className="container-editorial relative text-center">
         <Reveal>
-          <div className="inline-flex items-center gap-2">
-            <Sparkles className="h-3.5 w-3.5 text-caramel-gold" />
-            <p className="eyebrow">{t.eyebrow}</p>
-          </div>
+          <p className="eyebrow">{t.eyebrow}</p>
           <h2 className="mt-3 font-serif text-3xl font-medium text-caramel sm:text-5xl lg:text-6xl">
             {t.title}
           </h2>
@@ -152,7 +149,9 @@ export const SeasonalCelebrationBlock: React.FC = () => {
                 }`}
               >
                 <span className="font-serif text-sm tabular-nums">{edition.number}</span>
-                <span>{lang === 'ar' ? edition.arabicTitle : edition.title}</span>
+                <span className="rtl:font-serif rtl:text-sm">
+                  {lang === 'ar' ? edition.arabicTitle : edition.title}
+                </span>
               </button>
             );
           })}

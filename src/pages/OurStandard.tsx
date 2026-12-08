@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight, Sparkles, Wheat } from 'lucide-react';
+import { ArrowDown, ArrowRight, Wheat } from 'lucide-react';
 import { EditorialImage } from '../components/common/EditorialImage';
 import { Reveal } from '../components/common/Reveal';
 import { SITE_IMAGES } from '../data/images';
@@ -59,13 +59,12 @@ export const OurStandard: React.FC = () => {
           {/* Left Copy Column */}
           <div className="lg:col-span-6">
             <div
-              className="inline-flex items-center gap-2.5 transition-all duration-700"
+              className="transition-all duration-700"
               style={{
                 opacity: mounted ? 1 : 0,
                 transform: mounted ? 'none' : 'translateY(10px)',
               }}
             >
-              <Sparkles className="h-3.5 w-3.5 text-caramel-gold" />
               <span className="eyebrow-light">{t.eyebrow}</span>
             </div>
 
