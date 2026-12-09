@@ -2,22 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: 'Mehrajan Bold';
-  src:
-    url('/fonts/Mehrajan-Bold.woff2') format('woff2'),
-    url('/fonts/Mehrajan-Bold.ttf') format('truetype');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
+:root {
+  --color-dusty-pink: #e88fa8;
+  --color-soft-pink: #f5b0b3;
+  --color-rose-beige: #dec6ce;
+  --color-mauve: #bc9eb0;
+  --color-dusty-purple: #997895;
+  --color-lavender: #8670b0;
+  --color-black: #1c1c1a;
+  --color-white: #ffffff;
+
+  --gradient-primary: linear-gradient(135deg, #e88fa8, #f5b0b3, #bc9eb0);
+  --gradient-secondary: linear-gradient(135deg, #bc9eb0, #997895, #8670b0);
+  --gradient-soft: linear-gradient(135deg, #ffffff, #f5b0b3, #dec6ce);
 }
 
 @layer base {
   html {
     font-family: 'Lato', 'Cairo', system-ui, -apple-system, sans-serif;
     font-size: 16px;
-    background-color: #f6efdf;
-    color: #1f3d35;
+    background-color: var(--color-white);
+    color: var(--color-black);
     scroll-behavior: smooth;
     overflow-x: clip;
   }
@@ -53,7 +58,7 @@
   html[dir='rtl'] h3,
   html[dir='rtl'] h4,
   html[dir='rtl'] .font-serif {
-    font-family: 'Mehrajan Bold', 'Cairo', Georgia, serif;
+    font-family: 'Reem Kufi', 'Cairo', Georgia, serif;
     line-height: 1.35;
   }
 
@@ -77,8 +82,8 @@
   }
 
   ::selection {
-    background-color: #d8b46a;
-    color: #162c26;
+    background-color: var(--color-soft-pink);
+    color: var(--color-black);
   }
 }
 
@@ -88,64 +93,77 @@
   }
 
   .eyebrow {
-    @apply text-sm font-semibold uppercase tracking-[0.2em] text-caramel sm:text-base sm:tracking-[0.22em];
+    @apply text-sm font-semibold uppercase tracking-[0.2em] text-brand-dustyPink sm:text-base sm:tracking-[0.22em];
   }
 
   .eyebrow-light {
-    @apply text-sm font-semibold uppercase tracking-[0.2em] text-caramel-gold sm:text-base sm:tracking-[0.22em];
+    @apply text-sm font-semibold uppercase tracking-[0.2em] text-brand-softPink sm:text-base sm:tracking-[0.22em];
   }
 
-  /* Deep Green primary button with warm Wood hover */
+  /* Primary button — Black with Dusty Pink accent hover */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-espresso px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:bg-caramel hover:text-ivory focus:outline-none focus:ring-2 focus:ring-caramel-gold focus:ring-offset-2 focus:ring-offset-ivory disabled:cursor-not-allowed disabled:opacity-50 sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[0.8125rem] sm:tracking-[0.18em];
+    @apply inline-flex items-center justify-center gap-2 bg-brand-black px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-brand-white transition-colors duration-300 hover:bg-brand-dustyPink hover:text-brand-black focus:outline-none focus:ring-2 focus:ring-brand-dustyPink focus:ring-offset-2 focus:ring-offset-brand-white disabled:cursor-not-allowed disabled:opacity-50 sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[0.8125rem] sm:tracking-[0.18em];
   }
 
-  /* Wood outlined secondary button with Brushed Brass hover */
+  /* Secondary button — Dusty Purple border with Mauve hover */
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 border border-caramel/45 bg-transparent px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-caramel transition-colors duration-300 hover:border-caramel-gold hover:bg-caramel-gold hover:text-espresso-deep focus:outline-none focus:ring-2 focus:ring-caramel focus:ring-offset-2 focus:ring-offset-ivory disabled:cursor-not-allowed disabled:opacity-50 sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[0.8125rem] sm:tracking-[0.18em];
+    @apply inline-flex items-center justify-center gap-2 border border-brand-dustyPurple/65 bg-transparent px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-brand-dustyPurple transition-colors duration-300 hover:border-brand-mauve hover:bg-brand-mauve hover:text-brand-black focus:outline-none focus:ring-2 focus:ring-brand-dustyPurple focus:ring-offset-2 focus:ring-offset-brand-white disabled:cursor-not-allowed disabled:opacity-50 sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[0.8125rem] sm:tracking-[0.18em];
   }
 
-  /* Light button for Espresso Brown dark sections */
+  /* Light button for Black dark sections */
   .btn-light {
-    @apply inline-flex items-center justify-center gap-2 border border-caramel-gold/70 bg-transparent px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:border-caramel-gold hover:bg-caramel-gold hover:text-espresso-deep focus:outline-none focus:ring-2 focus:ring-caramel-gold sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[0.8125rem] sm:tracking-[0.18em];
+    @apply inline-flex items-center justify-center gap-2 border border-brand-dustyPink/80 bg-transparent px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-brand-white transition-colors duration-300 hover:border-brand-dustyPink hover:bg-brand-dustyPink hover:text-brand-black focus:outline-none focus:ring-2 focus:ring-brand-dustyPink sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[0.8125rem] sm:tracking-[0.18em];
   }
 
-  /* Sage Green secondary accent button */
+  /* Mauve accent button */
   .btn-olive {
-    @apply inline-flex items-center justify-center gap-2 bg-olive px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-espresso-deep transition-colors duration-300 hover:bg-olive-deep hover:text-ivory focus:outline-none focus:ring-2 focus:ring-olive focus:ring-offset-2 focus:ring-offset-ivory sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[0.8125rem] sm:tracking-[0.18em];
+    @apply inline-flex items-center justify-center gap-2 bg-brand-mauve px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-brand-black transition-colors duration-300 hover:bg-brand-lavender hover:text-brand-white focus:outline-none focus:ring-2 focus:ring-brand-mauve focus:ring-offset-2 focus:ring-offset-brand-white sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[0.8125rem] sm:tracking-[0.18em];
   }
 
   .input-editorial {
-    @apply w-full border border-caramel/25 bg-ivory px-4 py-3 text-base text-espresso placeholder:text-espresso-muted/65 transition-colors focus:border-caramel focus:bg-ivory focus:outline-none;
+    @apply w-full border border-brand-dustyPurple/35 bg-brand-white px-4 py-3 text-base text-brand-black placeholder:text-brand-dustyPurple/70 transition-colors focus:border-brand-dustyPink focus:bg-brand-white focus:outline-none;
   }
 
   .divider-hairline {
-    @apply h-px w-full bg-caramel/20;
+    @apply h-px w-full bg-brand-dustyPurple/25;
+  }
+
+  .bg-gradient-brand-primary {
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-brand-secondary {
+    background-image: var(--gradient-secondary);
+  }
+
+  .bg-gradient-brand-soft {
+    background-image: var(--gradient-soft);
   }
 }
 
-/* Warm Cream & Croissant Gold scrollbar */
+/* Official BAKEOLOGY scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #eadfcb;
+  background: var(--color-white);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d8b46a;
+  background: var(--color-mauve);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b5783f;
+  background: var(--color-dusty-pink);
 }
 
 @keyframes bakeology-marquee {
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-50%, 0, 0);
   }

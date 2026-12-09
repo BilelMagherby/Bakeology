@@ -4,33 +4,43 @@ export default {
   theme: {
     extend: {
       colors: {
+        brand: {
+          dustyPink: '#E88FA8',
+          softPink: '#F5B0B3',
+          roseBeige: '#DEC6CE',
+          mauve: '#BC9EB0',
+          dustyPurple: '#997895',
+          lavender: '#8670B0',
+          black: '#1C1C1A',
+          white: '#FFFFFF',
+        },
         ivory: {
-          DEFAULT: '#F6EFDF', // Cream (awning cream) — main site background
-          warm: '#EADFCB',    // Warm limestone-look cladding — Navbar, Footer, cards & sections
-          deep: '#DDD0B8',    // Deeper limestone border & placeholder tone
+          DEFAULT: '#FFFFFF', // White — main backgrounds, large content areas & clean sections
+          warm: '#DEC6CE',    // Rose Beige — supporting pastel backgrounds & subtle card surfaces
+          deep: '#DEC6CE',    // Rose Beige — subtle placeholder & surface tone
         },
         beige: {
-          DEFAULT: '#EADFCB', // Warm limestone
-          muted: '#DDD0B8',
-          sand: '#C9B99D',
+          DEFAULT: '#DEC6CE', // Rose Beige
+          muted: '#BC9EB0',   // Mauve
+          sand: '#997895',    // Dusty Purple
         },
         espresso: {
-          DEFAULT: '#1F3D35', // Deep green painted timber — primary ink & dark feature bands
-          deep: '#162C26',    // Deeper timber for contrast & hover states
-          soft: '#345048',    // Readable body prose
-          muted: '#5B726A',   // Secondary metadata & captions
+          DEFAULT: '#1C1C1A', // Black — main text, headings, icons & strong contrast
+          deep: '#1C1C1A',    // Black — dark feature bands & high contrast
+          soft: '#1C1C1A',    // Black — crisp readable body prose
+          muted: '#997895',   // Dusty Purple — secondary metadata & captions
         },
         caramel: {
-          DEFAULT: '#B5783F', // Wood bench — display titles, headings & warm wood accents
-          light: '#D8B46A',   // Brushed brass — buttons, lettering & trim
-          dark: '#945E2D',    // Deep wood hover
-          gold: '#D8B46A',    // Brushed brass
+          DEFAULT: '#997895', // Dusty Purple — secondary accents, borders & interactive states
+          light: '#F5B0B3',   // Soft Pink — subtle highlights & badges
+          dark: '#8670B0',    // Lavender — occasional highlights & hover depth
+          gold: '#E88FA8',    // Dusty Pink — primary accent, highlights & active states
         },
         olive: {
-          DEFAULT: '#1F3D35', // Deep green painted timber
-          deep: '#162C26',    // Deeper timber
-          light: '#3A5E54',
-          sage: '#5B726A',
+          DEFAULT: '#BC9EB0', // Mauve — secondary buttons, decorative elements & transitions
+          deep: '#8670B0',    // Lavender — accent highlights
+          light: '#F5B0B3',   // Soft Pink
+          sage: '#997895',    // Dusty Purple
         },
       },
       fontFamily: {
@@ -42,8 +52,8 @@ export default {
         widest2: '0.3em',
       },
       boxShadow: {
-        editorial: '0 20px 50px -20px rgba(31, 61, 53, 0.22)',
-        subtle: '0 8px 24px -12px rgba(31, 61, 53, 0.12)',
+        editorial: '0 20px 50px -20px rgba(28, 28, 26, 0.16)',
+        subtle: '0 8px 24px -12px rgba(28, 28, 26, 0.1)',
       },
       keyframes: {
         captionIn: {

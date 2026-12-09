@@ -119,7 +119,7 @@ export const SeasonalCelebrationBlock: React.FC = () => {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(60% 50% at 50% 55%, rgba(201,155,104,0.16) 0%, rgba(245,235,221,0) 70%)',
+            'radial-gradient(60% 50% at 50% 55%, rgba(245,176,179,0.2) 0%, rgba(255,255,255,0) 70%)',
         }}
         aria-hidden="true"
       />
@@ -187,13 +187,13 @@ export const SeasonalCelebrationBlock: React.FC = () => {
                   type="button"
                   onClick={() => (isCenter ? setLightboxIdx(idx) : setActive(idx))}
                   aria-label={isCenter ? `Expand ${edition.title}` : `View ${edition.title}`}
-                  className={`group relative block w-full bg-ivory-warm p-2 text-left transition-shadow duration-500 focus:outline-none sm:p-3 ${
+                  className={`group relative block w-full bg-brand-roseBeige/35 p-2 text-left transition-shadow duration-500 focus:outline-none sm:p-3 ${
                     isCenter
-                      ? 'border-2 border-caramel-gold shadow-[0_35px_80px_-25px_rgba(36,56,46,0.42)]'
-                      : 'border border-caramel/25 shadow-subtle'
+                      ? 'border-2 border-brand-dustyPink shadow-[0_35px_80px_-25px_rgba(28,28,26,0.28)]'
+                      : 'border border-brand-dustyPurple/30 shadow-subtle'
                   }`}
                 >
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#140E0A]">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-brand-black">
                     <img
                       src={edition.src}
                       alt={edition.alt}
@@ -270,7 +270,7 @@ export const SeasonalCelebrationBlock: React.FC = () => {
           onClick={() => setLightboxIdx(null)}
         >
           <div
-            className="relative w-full max-w-5xl border-2 border-caramel-gold/60 bg-[#120D0A] p-2 shadow-2xl"
+            className="relative w-full max-w-5xl border-2 border-brand-dustyPink/60 bg-brand-black p-2 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button

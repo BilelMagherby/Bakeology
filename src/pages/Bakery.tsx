@@ -40,7 +40,7 @@ export const Bakery: React.FC = () => {
       </section>
 
       {/* What We Bake */}
-      <section className="border-t border-caramel/15 bg-ivory-warm py-10 lg:py-14">
+      <section className="border-t border-caramel/15 bg-brand-roseBeige/25 py-10 lg:py-14">
         <div className="container-editorial">
           <h2 className="font-serif text-3xl font-medium text-caramel sm:text-4xl lg:text-5xl">
             {t.whatWeBake}
@@ -52,7 +52,11 @@ export const Bakery: React.FC = () => {
               return (
                 <article
                   key={item.title}
-                  className="grid grid-cols-1 items-center border border-caramel/18 bg-ivory lg:grid-cols-12"
+                  className={`grid grid-cols-1 items-center border lg:grid-cols-12 ${
+                    reversed
+                      ? 'border-brand-mauve/40 bg-brand-dustyPurple text-brand-white'
+                      : 'border-caramel/18 bg-ivory text-espresso'
+                  }`}
                 >
                   <div className={`lg:col-span-6 ${reversed ? 'lg:order-2' : ''}`}>
                     <EditorialImage
@@ -65,10 +69,18 @@ export const Bakery: React.FC = () => {
                       reversed ? 'lg:order-1' : ''
                     }`}
                   >
-                    <h3 className="font-serif text-2xl font-medium text-caramel sm:text-3xl lg:text-4xl">
+                    <h3
+                      className={`font-serif text-2xl font-medium sm:text-3xl lg:text-4xl ${
+                        reversed ? 'text-brand-white' : 'text-caramel'
+                      }`}
+                    >
                       {item.title}
                     </h3>
-                    <p className="mt-3 text-base leading-relaxed text-espresso-soft sm:mt-4 sm:text-lg">
+                    <p
+                      className={`mt-3 text-base leading-relaxed sm:mt-4 sm:text-lg ${
+                        reversed ? 'text-brand-white/90' : 'text-espresso-soft'
+                      }`}
+                    >
                       {item.description}
                     </p>
                   </div>

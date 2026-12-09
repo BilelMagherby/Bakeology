@@ -45,16 +45,12 @@ export const OurStandard: React.FC = () => {
   return (
     <div className="bg-ivory">
       {/* ================= ARCHITECTURAL EDITORIAL HERO ================= */}
-      <section className="relative overflow-hidden bg-espresso text-ivory">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(58% 68% at 86% 24%, rgba(201,155,104,0.22) 0%, rgba(201,155,104,0) 62%), radial-gradient(45% 55% at 6% 96%, rgba(167,161,122,0.16) 0%, rgba(167,161,122,0) 60%)',
-          }}
-          aria-hidden="true"
-        />
-
+      <section
+        className="relative overflow-hidden text-brand-black"
+        style={{
+          background: 'linear-gradient(135deg, #E88FA8 0%, #F5B0B3 52%, #BC9EB0 100%)',
+        }}
+      >
         <div className="container-editorial relative grid grid-cols-1 items-center gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20 xl:py-24">
           {/* Left Copy Column */}
           <div className="lg:col-span-6">
@@ -65,7 +61,9 @@ export const OurStandard: React.FC = () => {
                 transform: mounted ? 'none' : 'translateY(10px)',
               }}
             >
-              <span className="eyebrow-light">{t.eyebrow}</span>
+              <span className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-black/85 sm:text-base sm:tracking-[0.22em]">
+                {t.eyebrow}
+              </span>
             </div>
 
             <h1 className="mt-4 font-serif text-4xl font-medium leading-[1.0] tracking-tight sm:mt-5 sm:text-5xl md:text-6xl lg:text-[4.5rem] xl:text-[5rem]">
@@ -79,7 +77,7 @@ export const OurStandard: React.FC = () => {
                     }}
                   >
                     {i === 1 ? (
-                      <span className="italic text-caramel-gold">{line}</span>
+                      <span className="italic text-brand-white drop-shadow-sm">{line}</span>
                     ) : (
                       line
                     )}
@@ -108,14 +106,14 @@ export const OurStandard: React.FC = () => {
               <button
                 type="button"
                 onClick={() => scrollTo('next-chapter')}
-                className="btn-light"
+                className="inline-flex items-center justify-center gap-2 border border-brand-white bg-brand-white/90 px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-brand-black transition-colors duration-300 hover:bg-brand-white sm:px-7 sm:py-3.5 sm:text-[0.8125rem]"
               >
                 {t.aheadBtn}
               </button>
               <button
                 type="button"
                 onClick={() => scrollTo('memorable')}
-                className="border border-ivory/25 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-ivory/85 transition-colors hover:border-caramel-gold hover:text-caramel-gold"
+                className="border border-brand-black/35 bg-brand-white/25 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-black backdrop-blur-sm transition-colors hover:border-brand-black hover:bg-brand-black hover:text-brand-white sm:py-3.5"
               >
                 {t.visitBtn}
               </button>
@@ -133,13 +131,13 @@ export const OurStandard: React.FC = () => {
               }}
             >
               <span
-                className="absolute -inset-3 border border-caramel-gold/35"
+                className="absolute -inset-3 border border-brand-white/60"
                 aria-hidden="true"
               />
               <EditorialImage
                 asset={SITE_IMAGES.standardHero}
                 priority
-                className="h-full w-full shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)]"
+                className="h-full w-full shadow-[0_30px_60px_-20px_rgba(28,28,26,0.45)]"
               />
             </div>
 
@@ -266,8 +264,8 @@ export const OurStandard: React.FC = () => {
                         className="shrink-0 font-serif text-3xl font-semibold leading-none tabular-nums text-transparent transition-all duration-300 sm:text-5xl"
                         style={{
                           WebkitTextStroke: isActive
-                            ? '1.5px #C99B68'
-                            : '1px rgba(139,94,60,0.38)',
+                            ? '1.5px #E88FA8'
+                            : '1px rgba(153,120,149,0.45)',
                         }}
                       >
                         {pad(idx + 1)}
@@ -313,26 +311,31 @@ export const OurStandard: React.FC = () => {
       {/* ================= LOOKING AHEAD — THE NEXT CHAPTER ================= */}
       <section
         id="next-chapter"
-        className="scroll-mt-24 overflow-hidden border-y border-caramel-gold/20 bg-espresso py-12 text-ivory lg:py-16"
+        className="scroll-mt-24 overflow-hidden border-y border-brand-mauve/40 py-12 text-brand-black lg:py-16"
+        style={{
+          background: 'linear-gradient(135deg, #E88FA8 0%, #F5B0B3 52%, #BC9EB0 100%)',
+        }}
       >
         <div className="container-editorial">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="relative lg:col-span-6">
               <span
                 className="pointer-events-none absolute -top-10 start-0 select-none font-serif text-[5rem] font-semibold leading-none text-transparent sm:-top-16 sm:text-[8rem] lg:-top-20 lg:text-[9.5rem]"
-                style={{ WebkitTextStroke: '1px rgba(201,155,104,0.28)' }}
+                style={{ WebkitTextStroke: '1px rgba(255,255,255,0.45)' }}
                 aria-hidden="true"
               >
                 NEXT
               </span>
 
               <Reveal className="relative">
-                <p className="eyebrow-light">{t.lookingAhead}</p>
-                <h2 className="mt-3 font-serif text-4xl font-medium text-ivory sm:text-5xl lg:text-6xl">
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-black/80 sm:text-base sm:tracking-[0.22em]">
+                  {t.lookingAhead}
+                </p>
+                <h2 className="mt-3 font-serif text-4xl font-medium text-brand-black sm:text-5xl lg:text-6xl">
                   {t.nextChapter}
                 </h2>
-                <div className="my-6 h-px w-16 bg-caramel-gold" />
-                <p className="text-base leading-[1.9] text-ivory/85 sm:text-lg">
+                <div className="my-6 h-px w-16 bg-brand-white" />
+                <p className="text-base leading-[1.9] text-brand-black/85 sm:text-lg">
                   {t.nextChapterText}
                 </p>
               </Reveal>
@@ -344,11 +347,11 @@ export const OurStandard: React.FC = () => {
                   asset={SITE_IMAGES.nextChapter}
                   priority
                   aspectClassName="aspect-[16/11]"
-                  className="border border-caramel-gold/30 shadow-editorial"
+                  className="border-2 border-brand-white/60 shadow-editorial"
                   imgClassName="group-hover:scale-[1.03]"
                 />
                 <span
-                  className="pointer-events-none absolute -bottom-4 -right-4 hidden h-28 w-28 border-b-2 border-r-2 border-caramel-gold sm:block"
+                  className="pointer-events-none absolute -bottom-4 -right-4 hidden h-28 w-28 border-b-2 border-r-2 border-brand-white sm:block"
                   aria-hidden="true"
                 />
               </div>
@@ -360,7 +363,7 @@ export const OurStandard: React.FC = () => {
       {/* ================= LET'S BAKE SOMETHING MEMORABLE ================= */}
       <section
         id="memorable"
-        className="scroll-mt-24 bg-ivory-warm py-12 lg:py-16"
+        className="scroll-mt-24 bg-brand-roseBeige/30 py-12 lg:py-16"
       >
         <div className="container-editorial">
           <Reveal>

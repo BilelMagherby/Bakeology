@@ -103,7 +103,7 @@ export const WelcomeLoader: React.FC = () => {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(50% 45% at 50% 48%, rgba(201,155,104,0.16) 0%, rgba(245,235,221,0) 70%)',
+            'radial-gradient(50% 45% at 50% 48%, rgba(245,176,179,0.22) 0%, rgba(255,255,255,0) 70%)',
         }}
         aria-hidden="true"
       />

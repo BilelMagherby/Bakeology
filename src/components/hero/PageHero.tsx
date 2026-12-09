@@ -48,15 +48,15 @@ export const PageHero: React.FC<PageHeroProps> = ({
         <EditorialImage asset={image} priority className="h-full w-full" />
       </div>
 
-      {/* Title panel overlapping the photo */}
-      <div className="container-editorial relative z-10 -mt-12 sm:-mt-20 lg:-mt-28">
-        <div className="max-w-3xl border-t-2 border-caramel-gold bg-ivory px-5 py-6 shadow-editorial sm:px-10 sm:py-9 lg:px-12 lg:py-10">
+      {/* Title panel overlapping the photo — compact & fit-to-content */}
+      <div className="container-editorial relative z-10 -mt-10 sm:-mt-16 lg:-mt-20">
+        <div className="w-fit min-w-[240px] max-w-2xl rounded-2xl border border-brand-roseBeige/70 border-t-2 border-t-brand-dustyPink bg-brand-white/95 px-6 py-4 shadow-editorial backdrop-blur-md sm:px-8 sm:py-5">
           <p className="eyebrow">{eyebrow}</p>
-          <h1 className="mt-2.5 font-serif text-3xl font-medium leading-[1.1] text-caramel sm:mt-3 sm:text-4xl lg:text-5xl">
+          <h1 className="mt-1.5 font-serif text-3xl font-medium leading-[1.15] text-brand-black sm:text-4xl lg:text-[2.75rem]">
             {title}
           </h1>
           {subtitle && (
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-espresso-muted sm:mt-4 sm:text-base">
+            <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-brand-dustyPurple sm:text-base">
               {subtitle}
             </p>
           )}

@@ -43,16 +43,12 @@ export const Occasions: React.FC = () => {
   return (
     <div className="bg-ivory">
       {/* ================= ARCHITECTURAL EDITORIAL HERO ================= */}
-      <section className="relative overflow-hidden bg-espresso text-ivory">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(55% 65% at 88% 20%, rgba(201,155,104,0.2) 0%, rgba(201,155,104,0) 62%), radial-gradient(45% 55% at 8% 95%, rgba(167,161,122,0.16) 0%, rgba(167,161,122,0) 60%)',
-          }}
-          aria-hidden="true"
-        />
-
+      <section
+        className="relative overflow-hidden text-brand-black"
+        style={{
+          background: 'linear-gradient(135deg, #E88FA8 0%, #F5B0B3 52%, #BC9EB0 100%)',
+        }}
+      >
         <div className="container-editorial relative grid grid-cols-1 items-center gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20 xl:py-24">
           {/* Left Headline Column */}
           <div className="lg:col-span-6">
@@ -63,7 +59,9 @@ export const Occasions: React.FC = () => {
                 transform: mounted ? 'none' : 'translateY(10px)',
               }}
             >
-              <span className="eyebrow-light">{t.eyebrow}</span>
+              <span className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-black/85 sm:text-base sm:tracking-[0.22em]">
+                {t.eyebrow}
+              </span>
             </div>
 
             <h1 className="mt-4 font-serif text-4xl font-medium leading-[1.02] tracking-tight sm:mt-5 sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem]">
@@ -77,7 +75,7 @@ export const Occasions: React.FC = () => {
                     }}
                   >
                     {i === 2 ? (
-                      <span className="italic text-caramel-gold">{line}</span>
+                      <span className="italic text-brand-white drop-shadow-sm">{line}</span>
                     ) : (
                       line
                     )}
@@ -106,14 +104,14 @@ export const Occasions: React.FC = () => {
               <button
                 type="button"
                 onClick={() => scrollToSection('gifting')}
-                className="btn-light"
+                className="inline-flex items-center justify-center gap-2 border border-brand-white bg-brand-white/90 px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-brand-black transition-colors duration-300 hover:bg-brand-white sm:px-7 sm:py-3.5 sm:text-[0.8125rem]"
               >
                 {t.giftingBtn}
               </button>
               <button
                 type="button"
                 onClick={() => scrollToSection('signature-concepts')}
-                className="border border-ivory/25 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-ivory/85 transition-colors hover:border-caramel-gold hover:text-caramel-gold"
+                className="border border-brand-black/35 bg-brand-white/25 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-black backdrop-blur-sm transition-colors hover:border-brand-black hover:bg-brand-black hover:text-brand-white sm:py-3.5"
               >
                 {t.conceptsBtn}
               </button>
@@ -132,13 +130,13 @@ export const Occasions: React.FC = () => {
               }}
             >
               <span
-                className="absolute -inset-3 border border-caramel-gold/35"
+                className="absolute -inset-3 border border-brand-white/60"
                 aria-hidden="true"
               />
               <EditorialImage
                 asset={SITE_IMAGES.occasionsHero}
                 priority
-                className="h-full w-full shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)]"
+                className="h-full w-full shadow-[0_30px_60px_-20px_rgba(28,28,26,0.45)]"
               />
             </div>
 
@@ -170,7 +168,7 @@ export const Occasions: React.FC = () => {
             <div className="relative lg:col-span-6">
               <span
                 className="pointer-events-none absolute -top-10 start-0 select-none font-serif text-[5.5rem] font-semibold leading-none text-transparent sm:-top-16 sm:text-[8.5rem] lg:-top-20 lg:text-[10.5rem]"
-                style={{ WebkitTextStroke: '1.5px rgba(201,155,104,0.4)' }}
+                style={{ WebkitTextStroke: '1.5px rgba(188,158,176,0.55)' }}
                 aria-hidden="true"
               >
                 01
@@ -210,7 +208,7 @@ export const Occasions: React.FC = () => {
       {/* ================= CHAPTER 02 · GIFTING ================= */}
       <section
         id="gifting"
-        className="scroll-mt-24 overflow-hidden border-y border-caramel/18 bg-ivory-warm py-12 lg:py-16"
+        className="scroll-mt-24 overflow-hidden border-y border-brand-mauve/40 bg-brand-dustyPurple py-12 text-brand-white lg:py-16"
       >
         <div className="container-editorial">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-20">
@@ -220,11 +218,11 @@ export const Occasions: React.FC = () => {
                   asset={SITE_IMAGES.giftingBanner}
                   priority
                   aspectClassName="aspect-[16/11]"
-                  className="shadow-editorial"
+                  className="border border-brand-white/25 shadow-editorial"
                   imgClassName="group-hover:scale-[1.03]"
                 />
                 <span
-                  className="pointer-events-none absolute -bottom-4 -left-4 hidden h-28 w-28 border-b-2 border-l-2 border-caramel-gold sm:block"
+                  className="pointer-events-none absolute -bottom-4 -left-4 hidden h-28 w-28 border-b-2 border-l-2 border-brand-softPink sm:block"
                   aria-hidden="true"
                 />
               </div>
@@ -233,19 +231,19 @@ export const Occasions: React.FC = () => {
             <div className="relative order-1 lg:order-2 lg:col-span-6">
               <span
                 className="pointer-events-none absolute -top-10 start-0 select-none font-serif text-[5.5rem] font-semibold leading-none text-transparent sm:-top-16 sm:text-[8.5rem] lg:-top-20 lg:text-[10.5rem]"
-                style={{ WebkitTextStroke: '1.5px rgba(201,155,104,0.45)' }}
+                style={{ WebkitTextStroke: '1.5px rgba(245,176,179,0.45)' }}
                 aria-hidden="true"
               >
                 02
               </span>
 
               <Reveal className="relative">
-                <span className="eyebrow">{t.giftingEyebrow}</span>
-                <h2 className="mt-4 font-serif text-4xl font-medium leading-[1.08] text-caramel sm:text-5xl">
+                <span className="eyebrow-light">{t.giftingEyebrow}</span>
+                <h2 className="mt-4 font-serif text-4xl font-medium leading-[1.08] text-brand-white sm:text-5xl">
                   {t.giftingTitle}
                 </h2>
-                <div className="my-6 h-px w-16 bg-caramel-gold" />
-                <p className="text-base leading-[1.9] text-espresso-soft sm:text-lg">
+                <div className="my-6 h-px w-16 bg-brand-softPink" />
+                <p className="text-base leading-[1.9] text-brand-white/90 sm:text-lg">
                   {t.giftingText}
                 </p>
               </Reveal>
@@ -257,22 +255,27 @@ export const Occasions: React.FC = () => {
       {/* ================= INTERACTIVE SIGNATURE CONCEPTS STAGE ================= */}
       <section
         id="signature-concepts"
-        className="scroll-mt-24 bg-espresso py-12 text-ivory lg:py-16"
+        className="scroll-mt-24 py-12 text-brand-black lg:py-16"
+        style={{
+          background: 'linear-gradient(135deg, #E88FA8 0%, #F5B0B3 52%, #BC9EB0 100%)',
+        }}
       >
         <div className="container-editorial">
-          <Reveal className="flex flex-col justify-between gap-6 border-b border-ivory/15 pb-8 md:flex-row md:items-end">
+          <Reveal className="flex flex-col justify-between gap-6 border-b border-brand-black/15 pb-8 md:flex-row md:items-end">
             <div>
-              <p className="eyebrow-light">{t.curatedEyebrow}</p>
-              <h2 className="mt-3 font-serif text-4xl font-medium text-ivory sm:text-5xl">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-black/80 sm:text-base sm:tracking-[0.22em]">
+                {t.curatedEyebrow}
+              </p>
+              <h2 className="mt-3 font-serif text-4xl font-medium text-brand-black sm:text-5xl">
                 {t.conceptsTitle}
               </h2>
             </div>
 
             {/* Prev / Next Controls */}
             <div className="flex items-center gap-3">
-              <span className="mr-2 font-serif text-lg tabular-nums tracking-[0.2em] text-ivory/75">
+              <span className="mr-2 font-serif text-lg tabular-nums tracking-[0.2em] text-brand-black">
                 {pad(activeConcept + 1)}{' '}
-                <span className="text-ivory/40">/ {pad(concepts.length)}</span>
+                <span className="text-brand-black/55">/ {pad(concepts.length)}</span>
               </span>
               <button
                 type="button"
@@ -281,7 +284,7 @@ export const Occasions: React.FC = () => {
                     prev === 0 ? concepts.length - 1 : prev - 1
                   )
                 }
-                className="flex h-11 w-11 items-center justify-center border border-ivory/25 text-ivory transition-colors hover:border-caramel-gold hover:bg-caramel-gold hover:text-espresso-deep"
+                className="flex h-11 w-11 items-center justify-center border border-brand-black/35 bg-brand-white/40 text-brand-black transition-colors hover:border-brand-black hover:bg-brand-black hover:text-brand-white"
                 aria-label="Previous concept"
               >
                 <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
@@ -291,7 +294,7 @@ export const Occasions: React.FC = () => {
                 onClick={() =>
                   setActiveConcept((prev) => (prev + 1) % concepts.length)
                 }
-                className="flex h-11 w-11 items-center justify-center border border-ivory/25 text-ivory transition-colors hover:border-caramel-gold hover:bg-caramel-gold hover:text-espresso-deep"
+                className="flex h-11 w-11 items-center justify-center border border-brand-black/35 bg-brand-white/40 text-brand-black transition-colors hover:border-brand-black hover:bg-brand-black hover:text-brand-white"
                 aria-label="Next concept"
               >
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -303,7 +306,7 @@ export const Occasions: React.FC = () => {
           <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             {/* Crossfading Stage Image */}
             <div className="lg:col-span-7">
-              <div className="relative aspect-[16/10.5] w-full overflow-hidden border border-caramel-gold/35 bg-espresso-deep shadow-editorial">
+              <div className="relative aspect-[16/10.5] w-full overflow-hidden border-2 border-brand-white/60 bg-brand-white shadow-editorial">
                 {concepts.map((concept, idx) => (
                   <div
                     key={concept.name}
@@ -322,7 +325,7 @@ export const Occasions: React.FC = () => {
                   </div>
                 ))}
 
-                <div className="absolute start-4 top-4 bg-espresso/90 px-3 py-1 font-serif text-xs tracking-[0.2em] text-caramel-gold backdrop-blur-sm sm:start-5 sm:top-5 sm:px-3.5 sm:py-1.5 sm:text-sm">
+                <div className="absolute start-4 top-4 bg-brand-white/95 px-3 py-1 font-serif text-xs tracking-[0.2em] text-brand-dustyPurple backdrop-blur-sm sm:start-5 sm:top-5 sm:px-3.5 sm:py-1.5 sm:text-sm">
                   {pad(activeConcept + 1)} / {pad(concepts.length)}
                 </div>
               </div>
@@ -331,14 +334,14 @@ export const Occasions: React.FC = () => {
             {/* Active Concept Narrative */}
             <div className="lg:col-span-5">
               <div key={currentConcept.name} className="animate-caption-in">
-                <span className="font-serif text-5xl text-caramel-gold/60">
+                <span className="font-serif text-5xl text-brand-white/85">
                   {pad(activeConcept + 1)}
                 </span>
-                <h3 className="mt-3 font-serif text-4xl font-medium leading-tight text-ivory sm:text-5xl">
+                <h3 className="mt-3 font-serif text-4xl font-medium leading-tight text-brand-black sm:text-5xl">
                   {currentConcept.name}
                 </h3>
-                <div className="my-6 h-px w-14 bg-caramel-gold" />
-                <p className="text-base leading-[1.85] text-ivory/85 sm:text-lg">
+                <div className="my-6 h-px w-14 bg-brand-white" />
+                <p className="text-base leading-[1.85] text-brand-black/85 sm:text-lg">
                   {currentConcept.description}
                 </p>
               </div>
@@ -357,19 +360,19 @@ export const Occasions: React.FC = () => {
                   onMouseEnter={() => setActiveConcept(idx)}
                   className={`group relative flex flex-col border p-5 text-start transition-all duration-300 sm:p-6 ${
                     selected
-                      ? 'border-caramel-gold bg-espresso-deep shadow-editorial'
-                      : 'border-ivory/15 bg-espresso-deep/40 hover:border-caramel-gold/50 hover:bg-espresso-deep/70'
+                      ? 'border-brand-softPink bg-brand-dustyPurple shadow-editorial'
+                      : 'border-brand-white/20 bg-brand-dustyPurple/75 hover:border-brand-softPink/70 hover:bg-brand-dustyPurple'
                   }`}
                 >
                   <span
-                    className={`absolute inset-x-0 top-0 h-0.5 bg-caramel-gold transition-all duration-500 ${
+                    className={`absolute inset-x-0 top-0 h-0.5 bg-brand-softPink transition-all duration-500 ${
                       selected ? 'opacity-100' : 'opacity-0'
                     }`}
                   />
                   <div className="flex items-center justify-between">
                     <span
                       className={`font-serif text-lg tabular-nums ${
-                        selected ? 'text-caramel-gold' : 'text-ivory/50'
+                        selected ? 'text-brand-softPink' : 'text-brand-white/75'
                       }`}
                     >
                       {pad(idx + 1)}
@@ -377,19 +380,19 @@ export const Occasions: React.FC = () => {
                     <ArrowRight
                       className={`h-4 w-4 transition-all duration-300 rtl:rotate-180 ${
                         selected
-                          ? 'translate-x-0 text-caramel-gold opacity-100'
-                          : '-translate-x-1 text-ivory/40 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
+                          ? 'translate-x-0 text-brand-softPink opacity-100'
+                          : '-translate-x-1 text-brand-white/50 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
                       }`}
                     />
                   </div>
                   <h4
                     className={`mt-3 font-serif text-2xl font-medium transition-colors ${
-                      selected ? 'text-caramel-gold' : 'text-ivory'
+                      selected ? 'text-brand-white' : 'text-brand-white/95'
                     }`}
                   >
                     {concept.name}
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-ivory/75">
+                  <p className="mt-2 text-sm leading-relaxed text-brand-white/90">
                     {concept.description}
                   </p>
                 </button>
